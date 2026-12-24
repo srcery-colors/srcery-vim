@@ -26,7 +26,7 @@ if !exists('g:srcery_black')
 endif
 
 if !exists('g:srcery_red')
-  let g:srcery_red='#EF2F27'
+  let g:srcery_red='#FF4D3F'
 endif
 
 if !exists('g:srcery_green')
@@ -38,11 +38,11 @@ if !exists('g:srcery_yellow')
 endif
 
 if !exists('g:srcery_blue')
-  let g:srcery_blue='#2C78BF'
+  let g:srcery_blue='#4792DA'
 endif
 
 if !exists('g:srcery_magenta')
-  let g:srcery_magenta='#E02C6D'
+  let g:srcery_magenta='#FB4A82'
 endif
 
 if !exists('g:srcery_cyan')
@@ -54,11 +54,11 @@ if !exists('g:srcery_white')
 endif
 
 if !exists('g:srcery_bright_black')
-  let g:srcery_bright_black='#917E6B'
+  let g:srcery_bright_black='#9E8B77'
 endif
 
 if !exists('g:srcery_bright_red')
-  let g:srcery_bright_red='#F75341'
+  let g:srcery_bright_red='#FF7967'
 endif
 
 if !exists('g:srcery_bright_green')
@@ -74,7 +74,7 @@ if !exists('g:srcery_bright_blue')
 endif
 
 if !exists('g:srcery_bright_magenta')
-  let g:srcery_bright_magenta='#FF5C8F'
+  let g:srcery_bright_magenta='#FF7EA1'
 endif
 
 if !exists('g:srcery_bright_cyan')
@@ -86,7 +86,7 @@ if !exists('g:srcery_bright_white')
 endif
 
 if !exists('g:srcery_dark_red')
-  let g:srcery_dark_red='#4F2321'
+  let g:srcery_dark_red='#38191A'
 endif
 
 if !exists('g:srcery_dark_red_cterm')
@@ -94,7 +94,7 @@ if !exists('g:srcery_dark_red_cterm')
 endif
 
 if !exists('g:srcery_dark_green')
-  let g:srcery_dark_green='#294229'
+  let g:srcery_dark_green='#13291D'
 endif
 
 if !exists('g:srcery_dim_green')
@@ -162,7 +162,7 @@ if !exists('g:srcery_gray1')
 endif
 
 if !exists('g:srcery_gray1_cterm')
-  let g:srcery_gray1_cterm=235
+  let g:srcery_gray1_cterm=234
 endif
 
 if !exists('g:srcery_gray2')
@@ -170,23 +170,26 @@ if !exists('g:srcery_gray2')
 endif
 
 if !exists('g:srcery_gray2_cterm')
-  let g:srcery_gray2_cterm=236
+  let g:srcery_gray2_cterm=235
 endif
 
+let s:default_gray3 = ['#312f2c', 237]
+let s:default_gray4 = ['#3b3935', 238]
+
 if !exists('g:srcery_gray3')
-  let g:srcery_gray3='#312f2c'
+  let g:srcery_gray3=s:default_gray3[0]
 endif
 
 if !exists('g:srcery_gray3_cterm')
-  let g:srcery_gray3_cterm=237
+  let g:srcery_gray3_cterm=s:default_gray3[1]
 endif
 
 if !exists('g:srcery_gray4')
-  let g:srcery_gray4='#3b3935'
+  let g:srcery_gray4=s:default_gray4[0]
 endif
 
 if !exists('g:srcery_gray4_cterm')
-  let g:srcery_gray4_cterm=238
+  let g:srcery_gray4_cterm=s:default_gray4[1]
 endif
 
 if !exists('g:srcery_gray5')
@@ -198,11 +201,11 @@ if !exists('g:srcery_gray5_cterm')
 endif
 
 if !exists('g:srcery_gray6')
-  let g:srcery_gray6='#504d47'
+  let g:srcery_gray6='#71685d'
 endif
 
 if !exists('g:srcery_gray6_cterm')
-  let g:srcery_gray6_cterm=240
+  let g:srcery_gray6_cterm=242
 endif
 
 if !exists('g:srcery_background')
@@ -323,6 +326,24 @@ let s:gray4          = [g:srcery_gray4,         g:srcery_gray4_cterm]
 let s:gray5          = [g:srcery_gray5,         g:srcery_gray5_cterm]
 let s:gray6          = [g:srcery_gray6,         g:srcery_gray6_cterm]
 
+" Preserve user overrides independently in truecolor and indexed mode.
+function! s:Tint(gray, defaults, tint) abort
+  return [a:gray[0] ==? a:defaults[0] ? a:tint[0] : a:gray[0],
+        \ a:gray[1] ==# a:defaults[1] ? a:tint[1] : a:gray[1]]
+endfunction
+
+let s:edge           = ['#827664', 244]
+let s:border         = s:Tint(s:gray3, s:default_gray3, s:edge)
+let s:scroll_track   = s:Tint(s:gray4, s:default_gray4, s:edge)
+let s:search_text    = ['#FFDC91', s:bright_yellow[1]]
+
+" Keep syntax colors in truecolor. The indexed backgrounds need explicit text.
+let s:visual_bg      = s:Tint(s:gray3, s:default_gray3, ['#211F1C', s:gray3[1]])
+let s:visual_fg      = ['NONE', s:white[1]]
+let s:diff_change    = s:Tint(s:gray3, s:default_gray3, ['#23211E', s:gray3[1]])
+let s:diff_fg        = ['NONE', s:bright_white[1]]
+let s:diff_text      = [s:bright_white[0], 231]
+
 "}}}
 " HL function: {{{
 " -----------------------------------------------------------------------------
@@ -383,7 +404,7 @@ call s:HL('Cursor', s:black, s:yellow)
 call s:HL('CursorLine',   s:none, s:gray1)
 call s:HL('CursorLineNr', s:yellow, s:background)
 call s:HL('Directory', s:green, s:none, s:bold)
-call s:HL('ErrorMsg', s:bright_white, s:red)
+call s:HL('ErrorMsg', s:black, s:red)
 call s:HL('FoldColumn', s:bright_black, s:background)
 call s:HL('Folded', s:bright_black, s:background, s:italic)
 call s:HL('LineNr', s:bright_black)
@@ -393,10 +414,10 @@ call s:HL('MoreMsg', s:yellow, s:none, s:bold)
 call s:HL('NonText', s:gray6)
 call s:HL('Normal', s:bright_white, s:background)
 call s:HL('Pmenu', s:none, s:gray2)
-call s:HL('PmenuSbar', s:none, s:gray4)
+call s:HL('PmenuSbar', s:none, s:scroll_track)
 call s:HL('PmenuSel', s:none, s:gray4, s:inverse)
-call s:HL('PmenuThumb', s:none, s:white)
-call s:HL('PmenuBorder', s:gray3, s:none)
+call s:HL('PmenuThumb', s:none, s:bright_white)
+call s:HL('PmenuBorder', s:border, s:none)
 call s:HL('Question', s:orange, s:none, s:bold)
 call s:HL('SignColumn', s:none, s:background)
 call s:HL('SpecialKey', s:yellow)
@@ -407,7 +428,7 @@ call s:HL('SpellRare',  s:none, s:none, s:undercurl, s:magenta)
 call s:HL('StatusLine',   s:bright_white, s:gray2)
 call s:HL('StatusLineNC', s:bright_black, s:background, s:underline)
 call s:HL('TabLineFill', s:bright_black, s:gray1)
-call s:HL('TabLineSel', s:bright_white, s:gray4)
+call s:HL('TabLineSel', s:bright_white, s:gray4, s:underline)
 call s:HL('Title', s:green, s:none, s:bold)
 call s:HL('Underlined', s:none, s:none, s:underline)
 call s:HL('WarningMsg', s:red, s:none, s:bold)
@@ -415,10 +436,10 @@ call s:HL('WildMenu', s:blue, s:background, s:bold)
 call s:HL('VertSplit', s:bright_black, s:background)
 call s:HL('WinSeparator', s:bright_black, s:background)
 call s:HL('MatchParen', s:bright_magenta, s:none, s:bold)
-call s:HL('IncSearch', s:none, s:gray4, s:underline . s:bold)
-call s:HL('CurSearch', s:none, s:gray4, s:underline . s:bold)
+call s:HL('IncSearch', s:search_text, s:gray4, s:underline . s:bold)
+call s:HL('CurSearch', s:search_text, s:gray4, s:underline . s:bold)
 call s:HL('Search', s:none, s:none, s:underline)
-call s:HL('Visual', s:none, s:gray3, s:inverse)
+call s:HL('Visual', s:visual_fg, s:visual_bg, s:inverse)
 hi! link CursorColumn CursorLine
 hi! link iCursor Cursor
 hi! link lCursor Cursor
@@ -429,7 +450,7 @@ hi! link VisualNOS Visual
 
 " Float borders should follow the colorscheme even when the optional
 " NormalFloat background is disabled.
-call s:HL('FloatBorder', s:gray3, s:none)
+call s:HL('FloatBorder', s:border, s:none)
 
 " Conditionals
 if g:srcery_normal_float == 1
@@ -508,7 +529,7 @@ call s:HL('Constant', s:bright_magenta)
 call s:HL('Decorator', s:bright_orange)
 call s:HL('Define', s:orange)
 call s:HL('Delimiter', s:bright_black)
-call s:HL('Error', s:bright_white, s:red, s:bold)
+call s:HL('Error', s:black, s:red, s:bold)
 call s:HL('Exception', s:red)
 call s:HL('Float', s:bright_magenta)
 call s:HL('Function', s:yellow)
@@ -601,10 +622,10 @@ if has('nvim')
 endif
 
 " Diffs:
-call s:HL('DiffAdd',    s:none, s:dark_green)
-call s:HL('DiffChange', s:none, s:gray3)
-call s:HL('DiffDelete', s:none, s:dark_red)
-call s:HL('DiffText',   s:none, s:dim_green)
+call s:HL('DiffAdd',    s:diff_fg, s:dark_green)
+call s:HL('DiffChange', s:diff_fg, s:diff_change)
+call s:HL('DiffDelete', s:diff_fg, s:dark_red)
+call s:HL('DiffText',   s:diff_text, s:dim_green, s:underline)
 
 " legacy groups
 call s:HL('diffFile', s:orange)
@@ -846,7 +867,7 @@ if has('nvim')
   hi! link WhichKeyNormal Normal
 
   " nvimpager:
-  call s:HL('NvimPagerFG_black_BG_', s:black)
+  call s:HL('NvimPagerFG_black_BG_', s:bright_black)
   call s:HL('NvimPagerFG_red_BG_', s:red)
   call s:HL('NvimPagerFG_green_BG_', s:green)
   call s:HL('NvimPagerFG_yellow_BG_', s:yellow)
@@ -856,7 +877,7 @@ if has('nvim')
   call s:HL('NvimPagerFG_white_BG_', s:white)
 
   " Are these suppose to be bright variant, or does it mean literally bold?
-  call s:HL('NvimPagerFG_black_BG__bold', s:black, s:none, s:bold)
+  call s:HL('NvimPagerFG_black_BG__bold', s:bright_black, s:none, s:bold)
   call s:HL('NvimPagerFG_red_BG__bold', s:red, s:none, s:bold)
   call s:HL('NvimPagerFG_green_BG__bold', s:green, s:none, s:bold)
   call s:HL('NvimPagerFG_yellow_BG__bold', s:yellow, s:none, s:bold)
@@ -875,12 +896,12 @@ hi! link SneakLabel Search
 if !exists('g:rbpt_colorpairs')
   let g:rbpt_colorpairs =
     \ [
-      \ ['blue',  '#2C78BF'], ['202',  '#FF5F00'],
-      \ ['red',  '#EF2F27'], ['magenta', '#E02C6D']
+      \ ['blue', s:blue[0]], [s:orange[1] . '', s:orange[0]],
+      \ ['red', s:red[0]], ['magenta', s:magenta[0]]
     \ ]
 endif
-let g:rainbow_guifgs = [ '#E02C6D', '#EF2F27', '#D75F00', '#2C78BF']
-let g:rainbow_ctermfgs = [ 'magenta', 'red', '202', 'blue' ]
+let g:rainbow_guifgs = [s:magenta[0], s:red[0], s:orange[0], s:blue[0]]
+let g:rainbow_ctermfgs = ['magenta', 'red', s:orange[1] . '', 'blue']
 if !exists('g:rainbow_conf')
   let g:rainbow_conf = {}
 endif
