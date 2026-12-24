@@ -48,7 +48,7 @@ return {
     c = section_c
   },
   replace = {
-    a = {bg = colors.brightred, fg = colors.brightwhite, gui = 'bold'},
+    a = {bg = colors.brightred, fg = colors.black, gui = 'bold'},
     b = {bg = colors.brightblack, fg = colors.black},
     c = section_c
   },
@@ -63,8 +63,8 @@ return {
     c = section_c
   },
   inactive = {
-    a = {bg = colors.gray4, fg = colors.gray6, gui = 'bold'},
-    b = {bg = colors.gray3, fg = colors.gray6},
-    c = {bg = colors.gray2, fg = colors.gray6}
+    a = {bg = colors.gray4, fg = colors.white, gui = 'bold'},
+    b = {bg = colors.gray3, fg = colors.white},
+    c = {bg = colors.gray2, fg = colors.white}
   }
 }
