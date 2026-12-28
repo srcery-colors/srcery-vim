@@ -109,6 +109,14 @@ if !exists('g:srcery_dark_green_cterm')
   let g:srcery_dark_green_cterm=22
 endif
 
+if !exists('g:srcery_dim_red')
+  let g:srcery_dim_red='#AF0000'
+endif
+
+if !exists('g:srcery_dim_red_cterm')
+  let g:srcery_dim_red_cterm=124
+endif
+
 if !exists('g:srcery_dark_blue')
   let g:srcery_dark_blue='#1E5181'
 endif
@@ -310,6 +318,7 @@ let s:dark_blue      = [g:srcery_dark_blue,      g:srcery_dark_blue_cterm]
 let s:dark_red       = [g:srcery_dark_red,       g:srcery_dark_red_cterm]
 let s:dark_green     = [g:srcery_dark_green,     g:srcery_dark_green_cterm]
 let s:dim_green      = [g:srcery_dim_green,      g:srcery_dim_green_cterm]
+let s:dim_red        = [g:srcery_dim_red,        g:srcery_dim_red_cterm]
 
 " Additional colors
 let s:orange         = [g:srcery_orange,        g:srcery_orange_cterm]
@@ -383,7 +392,7 @@ call s:HL('Cursor', s:black, s:yellow)
 call s:HL('CursorLine',   s:none, s:gray1)
 call s:HL('CursorLineNr', s:yellow, s:background)
 call s:HL('Directory', s:green, s:none, s:bold)
-call s:HL('ErrorMsg', s:bright_white, s:red)
+call s:HL('ErrorMsg', s:bright_white, s:dim_red, s:bold)
 call s:HL('FoldColumn', s:bright_black, s:background)
 call s:HL('Folded', s:bright_black, s:background, s:italic)
 call s:HL('LineNr', s:bright_black)
