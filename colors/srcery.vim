@@ -924,6 +924,11 @@ call s:HL('MiniStatuslineDevinfo', s:bright_white, s:gray3)
 call s:HL('MiniStatuslineFileinfo', s:bright_white, s:gray3)
 call s:HL('MiniStatuslineFilename', s:bright_white, s:gray1)
 
+" mini.pick:
+" NormalFloat keeps Neovim's own background by default, which is not in the palette.
+hi! link MiniPickNormal Normal
+call s:HL('MiniPickMatchCurrent', s:none, s:gray5, s:bold)
+
 " quick-scope:
 " Underlined, because functions have the same color as the primary group.
 call s:HL('QuickScopePrimary', s:yellow, s:none, s:underline)

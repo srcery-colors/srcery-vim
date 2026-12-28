@@ -53,6 +53,15 @@ for _, mode in ipairs({ 'Normal', 'Insert', 'Visual', 'Replace', 'Command', 'Oth
   end
 end
 
+-- The picker has the editor background, and its current row stands out from it.
+local normal = get('Normal').bg
+check(get('MiniPickNormal').bg == normal, 'MiniPickNormal has another background than Normal')
+local row = get('MiniPickMatchCurrent').bg
+check(row and contrast(row, normal) >= 1.8, 'MiniPickMatchCurrent is hard to see')
+-- Set by mini.pick itself to this group.
+local match = get('DiagnosticFloatingHint').fg
+check(row and contrast(match, row) >= 4.5, 'matched letters are hard to read on the current row')
+
 -- Hints stay visible on text that has the same color.
 for _, group in ipairs({ 'QuickScopePrimary', 'QuickScopeSecondary' }) do
   check(get(group).underline, group .. ' is not underlined')
