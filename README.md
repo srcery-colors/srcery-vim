@@ -269,6 +269,7 @@ with some minor differences.
 
 - [Lualine](https://github.com/nvim-lualine/lualine.nvim) loads automatically.
 - [Airline](https://github.com/vim-airline/vim-airline) loads automatically.
+- [mini.statusline](https://github.com/nvim-mini/mini.nvim) loads automatically.
 - [Lightline](https://github.com/itchyny/lightline.vim). To use it, include
   `srcery` value in your `lightline` configuration:
   ```vim

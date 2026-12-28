@@ -623,6 +623,11 @@ hi! link diffAdded DiffAdd
 hi! link diffChanged DiffChange
 hi! link diffRemoved DiffDelete
 
+" Neovim text groups, which mini.diff also uses for its signs
+call s:HL('Added', s:green)
+call s:HL('Changed', s:yellow)
+call s:HL('Removed', s:red)
+
 " Vim:
 call s:HL('vimAugroup', s:green)
 call s:HL('vimCommentTitle', s:white, s:none, s:bold . s:italic)
@@ -907,6 +912,22 @@ call s:HL('GitGutterAdd', s:green)
 call s:HL('GitGutterChange', s:yellow)
 call s:HL('GitGutterChangeDelete', s:yellow)
 call s:HL('GitGutterDelete', s:red)
+
+" mini.statusline:
+call s:HL('MiniStatuslineModeNormal', s:bright_white, s:gray4, s:bold)
+call s:HL('MiniStatuslineModeInsert', s:black, s:bright_white, s:bold)
+call s:HL('MiniStatuslineModeVisual', s:black, s:cyan, s:bold)
+call s:HL('MiniStatuslineModeReplace', s:black, s:bright_red, s:bold)
+call s:HL('MiniStatuslineModeCommand', s:black, s:yellow, s:bold)
+call s:HL('MiniStatuslineModeOther', s:black, s:green, s:bold)
+call s:HL('MiniStatuslineDevinfo', s:bright_white, s:gray3)
+call s:HL('MiniStatuslineFileinfo', s:bright_white, s:gray3)
+call s:HL('MiniStatuslineFilename', s:bright_white, s:gray1)
+
+" quick-scope:
+" Underlined, because functions have the same color as the primary group.
+call s:HL('QuickScopePrimary', s:yellow, s:none, s:underline)
+call s:HL('QuickScopeSecondary', s:orange, s:none, s:underline)
 
 " Ale:
 hi! link ALEError SrceryDiagUnderlineError
