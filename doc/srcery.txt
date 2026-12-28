@@ -157,6 +157,7 @@ with some minor differences.
 - https://github.com/nvim-lualine/lualine.nvim
 - https://github.com/vim-airline/vim-airline 
 - https://github.com/itchyny/lightline.vim
+- https://github.com/nvim-mini/mini.nvim (mini.statusline)
 
 The only one requiring configuration is `lightline`:
 >vim
