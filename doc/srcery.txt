@@ -147,6 +147,7 @@ assigned.
   let g:srcery_gray4 = '#3B3935'
   let g:srcery_gray5 = '#45433E'
   let g:srcery_gray6 = '#504D47'
+  let g:srcery_hard_black = '#0E0D0C'
 
 ==============================================================================
 STATUSLINE                                                 *srcery-statusline*
