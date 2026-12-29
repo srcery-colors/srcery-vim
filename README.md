@@ -257,6 +257,7 @@ instead of the default `g:srcery_black`
 | `g:srcery_gray4` | `#3B3935` | ![gray4](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray4_24.jpg) |
 | `g:srcery_gray5` | `#45433E` | ![gray5](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray5_24.jpg) |
 | `g:srcery_gray6` | `#504D47` | ![gray6](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray6_24.jpg) |
+| `g:srcery_hard_black` | `#0E0D0C` | ![hard_black](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/hard_black_24.jpg) |
 
 </details>
 
