@@ -67,13 +67,21 @@ for _, group in ipairs({ 'QuickScopePrimary', 'QuickScopeSecondary' }) do
   check(get(group).underline, group .. ' is not underlined')
 end
 
+-- Diagnostics color the underline and leave the color of the code alone.
+for _, severity in ipairs({ 'Error', 'Warn', 'Info', 'Hint' }) do
+  local hl = get('DiagnosticUnderline' .. severity)
+  check(hl.sp and not hl.fg, 'DiagnosticUnderline' .. severity .. ' colors the text')
+end
+
 -- Options take effect.
 check(get('@markup.strikethrough').strikethrough, 'strikethrough is off by default')
 vim.g.srcery_strikethrough = 0
+vim.g.srcery_undercurl = 0
 vim.g.srcery_background = 'NONE'
 vim.g.srcery_background_cterm = nil
 vim.cmd.colorscheme('srcery')
 check(not get('@markup.strikethrough').strikethrough, 'srcery_strikethrough = 0 has no effect')
+check(get('DiagnosticUnderlineError').underline, 'diagnostics are invisible without undercurl')
 check(not get('Normal').bg and not get('Normal').ctermbg, 'background NONE is not transparent')
 
 print(failed == 0 and 'ok' or failed .. ' failed')

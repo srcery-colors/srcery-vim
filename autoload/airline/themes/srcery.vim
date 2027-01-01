@@ -4,26 +4,14 @@
 
 " Normal Colors
 let s:black          = [g:srcery_black, 0]
-let s:red            = [g:srcery_red, 1]
-let s:green          = [g:srcery_green, 2]
 let s:yellow         = [g:srcery_yellow, 3]
-let s:blue           = [g:srcery_blue, 4]
-let s:magenta        = [g:srcery_magenta, 5]
 let s:cyan           = [g:srcery_cyan, 6]
-let s:white          = [g:srcery_white, 7]
 let s:bright_black   = [g:srcery_bright_black, 8]
 let s:bright_red     = [g:srcery_bright_red, 9]
-let s:bright_green   = [g:srcery_bright_green, 10]
-let s:bright_yellow  = [g:srcery_bright_yellow, 11]
-let s:bright_blue    = [g:srcery_bright_blue, 12]
-let s:bright_magenta = [g:srcery_bright_magenta, 13]
-let s:bright_cyan    = [g:srcery_bright_cyan, 14]
 let s:bright_white   = [g:srcery_bright_white, 15]
 
 " xterm colors
 let s:orange         = [g:srcery_orange, g:srcery_orange_cterm]
-let s:bright_orange  = [g:srcery_bright_orange, g:srcery_bright_orange_cterm]
-let s:hard_black     = [g:srcery_hard_black, g:srcery_hard_black_cterm]
 let s:gray1          = [g:srcery_gray1, g:srcery_gray1_cterm]
 let s:gray2          = [g:srcery_gray2, g:srcery_gray2_cterm]
 let s:gray3          = [g:srcery_gray3, g:srcery_gray3_cterm]
