@@ -13,13 +13,13 @@ The colorscheme is standalone. It requires neither Python nor the palette
 repository at runtime. `set background=light` alone still selects no automatic
 light variant; explicitly load `srcery-light`.
 
-Color overrides and options follow the existing names with a light namespace:
-`g:srcery_light_red`, `g:srcery_light_background`, `g:srcery_light_bold`,
-`g:srcery_light_italic`, `g:srcery_light_inverse`,
-`g:srcery_light_normal_float`, and the other corresponding options.
+Color overrides follow the existing names with a light namespace, such as
+`g:srcery_light_red` and `g:srcery_light_background`. Options such as
+`g:srcery_inverse` apply to both themes; set `g:srcery_light_inverse`, or the
+matching name for another option, to override one for the light theme only.
 Set overrides before loading. Custom values need their own contrast check.
 
-The light defaults are isolated from `g:srcery_*`, so ordinary dark/light
+The light color defaults are isolated from `g:srcery_*`, so ordinary dark/light
 switching does not preserve the wrong palette defaults. Terminal ANSI exports
 are overwritten by whichever scheme is active, as in the original theme.
 Some global rainbow plugin settings also remain shared and may retain user or

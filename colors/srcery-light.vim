@@ -208,69 +208,55 @@ endif
 
 " Options
 " ---------
-if !exists('g:srcery_light_bold')
-  let g:srcery_light_bold=1
-endif
+let s:opt_bold = get(g:, 'srcery_light_bold', get(g:, 'srcery_bold', 1))
 
-if !exists('g:srcery_light_italic')
-  let g:srcery_light_italic=1
-endif
+let s:opt_italic = get(g:, 'srcery_light_italic', get(g:, 'srcery_italic', 1))
 
-if !exists('g:srcery_light_undercurl')
-  let g:srcery_light_undercurl=1
-endif
+let s:opt_undercurl = get(g:, 'srcery_light_undercurl', get(g:, 'srcery_undercurl', 1))
 
-if !exists('g:srcery_light_underline')
-  let g:srcery_light_underline=1
-endif
+let s:opt_underline = get(g:, 'srcery_light_underline', get(g:, 'srcery_underline', 1))
 
-if !exists('g:srcery_light_strikethrough')
-  let g:srcery_light_strikethrough=1
-endif
+let s:opt_strikethrough = get(g:, 'srcery_light_strikethrough', get(g:, 'srcery_strikethrough', 1))
 
-if !exists('g:srcery_light_inverse')
-  let g:srcery_light_inverse=1
-endif
+let s:opt_inverse = get(g:, 'srcery_light_inverse', get(g:, 'srcery_inverse', 1))
 
 " If colored text decoration isn't available, this will use inverted text
-if !exists('g:srcery_light_guisp_fallback')
-      \ || index(['fg', 'bg'], g:srcery_light_guisp_fallback) == -1
-  let g:srcery_light_guisp_fallback='NONE'
+let s:opt_guisp_fallback = get(g:, 'srcery_light_guisp_fallback', get(g:, 'srcery_guisp_fallback', 'NONE'))
+if index(['fg', 'bg'], s:opt_guisp_fallback) == -1
+  let s:opt_guisp_fallback = 'NONE'
 endif
 
-if !exists('g:srcery_light_normal_float')
-  let g:srcery_light_normal_float=0
-endif
+let s:opt_normal_float = get(g:, 'srcery_light_normal_float', get(g:, 'srcery_normal_float', 0))
 
 " Emphasis:
 " ---------
 let s:bold = 'bold,'
-if g:srcery_light_bold == 0
+if s:opt_bold == 0
   let s:bold = ''
 endif
 
 let s:italic = 'italic,'
-if g:srcery_light_italic == 0
+if s:opt_italic == 0
   let s:italic = ''
 endif
 
 let s:underline = 'underline,'
-if g:srcery_light_underline == 0
+if s:opt_underline == 0
   let s:underline = ''
 endif
 
 let s:undercurl = 'undercurl,'
-if g:srcery_light_undercurl == 0
+if s:opt_undercurl == 0
   let s:undercurl = ''
 endif
 
 let s:inverse = 'inverse,'
-if g:srcery_light_inverse == 0
+if s:opt_inverse == 0
   let s:inverse = ''
 endif
 
 let s:strikethrough = 'strikethrough,'
-if g:srcery_light_strikethrough == 0
+if s:opt_strikethrough == 0
   let s:strikethrough = ''
 endif
 
@@ -343,12 +329,12 @@ function! s:HL(group, fg, ...)
 
   " special fallback
   if a:0 >= 3
-    if g:srcery_light_guisp_fallback !=# 'NONE'
+    if s:opt_guisp_fallback !=# 'NONE'
       let fg = a:3
     endif
 
     " bg fallback mode should invert highlighting
-    if g:srcery_light_guisp_fallback ==# 'bg'
+    if s:opt_guisp_fallback ==# 'bg'
       let emstr .= 'inverse,'
     endif
   endif
@@ -437,7 +423,7 @@ hi! link VisualNOS Visual
 
 
 " Conditionals
-if g:srcery_light_normal_float == 1
+if s:opt_normal_float == 1
   call s:HL('NormalFloat',  s:none, s:gray1)
   call s:HL('FloatBorder',  s:bright_black, s:none)
 endif
