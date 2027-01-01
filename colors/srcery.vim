@@ -431,6 +431,8 @@ call s:HL('Visual', s:none, s:gray3, s:inverse)
 hi! link CursorColumn CursorLine
 hi! link iCursor Cursor
 hi! link lCursor Cursor
+hi! link StatusLineTerm StatusLine
+hi! link StatusLineTermNC StatusLineNC
 hi! link TabLine TabLineFill
 hi! link vCursor Cursor
 hi! link VisualNOS Visual
