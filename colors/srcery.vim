@@ -569,7 +569,8 @@ call s:HL('SrceryDiagUnderlineHint',  s:bright_cyan,   s:none, s:undercurl)
 " -----------------------------------------------------------------------------
 
 " tree-sitter
-if has('nvim')
+" Neovim before 0.8 warns about '@' in group names.
+if has('nvim-0.8')
   hi! link @attribute Annotation
   hi! link @constant.builtin Constant
   hi! link @constructor Function
