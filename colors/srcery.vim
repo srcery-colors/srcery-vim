@@ -94,11 +94,11 @@ endif
 " Emphasis:
 " ---------
 let s:bold = g:srcery_bold ? 'bold,' : ''
-let s:italic = g:srcery_italic ? 'italic,' : ''
-let s:underline = g:srcery_underline ? 'underline,' : ''
-let s:undercurl = g:srcery_undercurl ? 'undercurl,' : ''
 let s:inverse = g:srcery_inverse ? 'inverse,' : ''
+let s:italic = g:srcery_italic ? 'italic,' : ''
 let s:strikethrough = g:srcery_strikethrough ? 'strikethrough,' : ''
+let s:undercurl = g:srcery_undercurl ? 'undercurl,' : ''
+let s:underline = g:srcery_underline ? 'underline,' : ''
 
 " }}}
 " Palette: {{{
