@@ -218,7 +218,7 @@ if !exists('g:srcery_background')
 endif
 
 if !exists('g:srcery_background_cterm')
-  let g:srcery_background_cterm=0
+  let g:srcery_background_cterm = g:srcery_background ==? 'NONE' ? 'NONE' : 0
 endif
 
 " Options
@@ -605,6 +605,7 @@ if has('nvim')
   hi! link @variable.member Member
   call s:HL('@function.macro', s:bright_yellow)
   call s:HL('@markup.italic', s:none, s:none, s:italic)
+  call s:HL('@markup.strikethrough', s:none, s:none, s:strikethrough)
   call s:HL('@markup.strong', s:none, s:none, s:bold)
   call s:HL('@markup.underline', s:none, s:none, s:underline)
 endif
