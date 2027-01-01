@@ -49,6 +49,8 @@ contrast targets, options and current integration limits.
 | <img alt="Diagnostic" src="https://raw.githubusercontent.com/srcery-colors/srcery-assets/refs/heads/master/vim/4_diag.png"> | <img alt="Diff View" src="https://raw.githubusercontent.com/srcery-colors/srcery-assets/refs/heads/master/vim/5_diff.png"> | <img alt="Markdown Terminal" src="https://raw.githubusercontent.com/srcery-colors/srcery-assets/refs/heads/master/vim/6_md_term.png"> |
 ## Requirements
 
+Vim 8.0 or Neovim 0.6.1, or newer.
+
 Most modern terminal supports 24bit color, and srcery works best with that, but
 8bit color is also supported as a fallback.
 
@@ -87,7 +89,7 @@ The same works for Neovim, but you have to clone it into a path where Neovim can
 find it.
 
 ```bash
-git clone https://github.com/srcery-colors/srcery-vim $XDG_CONFIG_HOME/nvim/pack/themes/opt
+git clone https://github.com/srcery-colors/srcery-vim ~/.config/nvim/pack/themes/opt/srcery-vim
 ```
 
 </details>
@@ -209,7 +211,7 @@ Make sure that you set these variables before assigning `colorscheme`.
 | `g:srcery_strikethrough` | Enables ~~strikethrough~~ text | `1` (enabled) |
 | `g:srcery_inverse` | Enables inverse highlighting for visual selection, search, etc | `1` (enabled) |
 | `g:srcery_guisp_fallback` | Use alternate highlighting where colored underline/undercurl is unsupported. Set to either `'fg'` or `'bg'` | `'NONE'` (Disabled) |
-| `g:srcery_normal_float` | Use srcery colors for floating window background and border | `0` (disabled) |
+| `g:srcery_normal_float` | Use srcery colors for floating window background | `0` (disabled) |
 
 
 ### Colors
@@ -257,7 +259,9 @@ instead of the default `g:srcery_black`
 | `g:srcery_dark_green` | `#294229` | ![dark_green](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dark_green_24.jpg) |
 | `g:srcery_dark_red` | `#4F2321` | ![dark_red](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dark_red_24.jpg) |
 | `g:srcery_dark_blue` | `#1E5181` | ![dark_blue](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dark_blue_24.jpg) |
+| `g:srcery_dark_yellow` | `#433519` | ![dark_yellow](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dark_yellow_24.jpg) |
 | `g:srcery_dim_green` | `#2E5C2E` | ![dim_green](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dim_green_24.jpg) |
+| `g:srcery_dim_red` | `#AF0000` | ![dim_red](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dim_red_24.jpg) |
 | `g:srcery_orange` | `#FF5F00` | ![orange](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/orange_24.jpg) |
 | `g:srcery_bright_orange` | `#FF8700` | ![bright_orange](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/bright_orange_24.jpg) |
 | `g:srcery_teal` | `#008080` | ![teal](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/teal_24.jpg) |
@@ -267,6 +271,7 @@ instead of the default `g:srcery_black`
 | `g:srcery_gray4` | `#3B3935` | ![gray4](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray4_24.jpg) |
 | `g:srcery_gray5` | `#45433E` | ![gray5](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray5_24.jpg) |
 | `g:srcery_gray6` | `#504D47` | ![gray6](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray6_24.jpg) |
+| `g:srcery_hard_black` | `#0E0D0C` | ![hard_black](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/hard_black_24.jpg) |
 
 </details>
 
@@ -279,6 +284,7 @@ with some minor differences.
 
 - [Lualine](https://github.com/nvim-lualine/lualine.nvim) loads automatically.
 - [Airline](https://github.com/vim-airline/vim-airline) loads automatically.
+- [mini.statusline](https://github.com/nvim-mini/mini.nvim) loads automatically.
 - [Lightline](https://github.com/itchyny/lightline.vim). To use it, include
   `srcery` value in your `lightline` configuration:
   ```vim

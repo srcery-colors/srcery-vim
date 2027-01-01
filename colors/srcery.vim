@@ -109,12 +109,28 @@ if !exists('g:srcery_dark_green_cterm')
   let g:srcery_dark_green_cterm=22
 endif
 
+if !exists('g:srcery_dim_red')
+  let g:srcery_dim_red='#AF0000'
+endif
+
+if !exists('g:srcery_dim_red_cterm')
+  let g:srcery_dim_red_cterm=124
+endif
+
 if !exists('g:srcery_dark_blue')
   let g:srcery_dark_blue='#1E5181'
 endif
 
 if !exists('g:srcery_dark_blue_cterm')
   let g:srcery_dark_blue_cterm=24
+endif
+
+if !exists('g:srcery_dark_yellow')
+  let g:srcery_dark_yellow='#433519'
+endif
+
+if !exists('g:srcery_dark_yellow_cterm')
+  let g:srcery_dark_yellow_cterm=94
 endif
 
 if !exists('g:srcery_orange')
@@ -142,11 +158,11 @@ if !exists('g:srcery_teal_cterm')
 endif
 
 if !exists('g:srcery_hard_black')
-  let g:srcery_hard_black='#121212'
+  let g:srcery_hard_black='#0E0D0C'
 endif
 
 if !exists('g:srcery_hard_black_cterm')
-  let g:srcery_hard_black_cterm=233
+  let g:srcery_hard_black_cterm=232
 endif
 
 if !exists('g:srcery_gray1')
@@ -202,7 +218,7 @@ if !exists('g:srcery_background')
 endif
 
 if !exists('g:srcery_background_cterm')
-  let g:srcery_background_cterm=0
+  let g:srcery_background_cterm = g:srcery_background ==? 'NONE' ? 'NONE' : 0
 endif
 
 " Options
@@ -302,6 +318,7 @@ let s:dark_blue      = [g:srcery_dark_blue,      g:srcery_dark_blue_cterm]
 let s:dark_red       = [g:srcery_dark_red,       g:srcery_dark_red_cterm]
 let s:dark_green     = [g:srcery_dark_green,     g:srcery_dark_green_cterm]
 let s:dim_green      = [g:srcery_dim_green,      g:srcery_dim_green_cterm]
+let s:dim_red        = [g:srcery_dim_red,        g:srcery_dim_red_cterm]
 
 " Additional colors
 let s:orange         = [g:srcery_orange,        g:srcery_orange_cterm]
@@ -375,7 +392,7 @@ call s:HL('Cursor', s:black, s:yellow)
 call s:HL('CursorLine',   s:none, s:gray1)
 call s:HL('CursorLineNr', s:yellow, s:background)
 call s:HL('Directory', s:green, s:none, s:bold)
-call s:HL('ErrorMsg', s:bright_white, s:red)
+call s:HL('ErrorMsg', s:bright_white, s:dim_red, s:bold)
 call s:HL('FoldColumn', s:bright_black, s:background)
 call s:HL('Folded', s:bright_black, s:background, s:italic)
 call s:HL('LineNr', s:bright_black)
@@ -419,10 +436,13 @@ hi! link vCursor Cursor
 hi! link VisualNOS Visual
 
 
+" Float borders should follow the colorscheme even when the optional
+" NormalFloat background is disabled.
+call s:HL('FloatBorder', s:gray3, s:none)
+
 " Conditionals
 if g:srcery_normal_float == 1
-  call s:HL('NormalFloat',  s:none, s:gray1)
-  call s:HL('FloatBorder',  s:gray3, s:none)
+  call s:HL('NormalFloat', s:none, s:gray1)
 endif
 
 
@@ -549,7 +569,8 @@ call s:HL('SrceryDiagUnderlineHint',  s:bright_cyan,   s:none, s:undercurl)
 " -----------------------------------------------------------------------------
 
 " tree-sitter
-if has('nvim')
+" Neovim before 0.8 warns about '@' in group names.
+if has('nvim-0.8')
   hi! link @attribute Annotation
   hi! link @constant.builtin Constant
   hi! link @constructor Function
@@ -585,6 +606,7 @@ if has('nvim')
   hi! link @variable.member Member
   call s:HL('@function.macro', s:bright_yellow)
   call s:HL('@markup.italic', s:none, s:none, s:italic)
+  call s:HL('@markup.strikethrough', s:none, s:none, s:strikethrough)
   call s:HL('@markup.strong', s:none, s:none, s:bold)
   call s:HL('@markup.underline', s:none, s:none, s:underline)
 endif
@@ -602,6 +624,11 @@ call s:HL('diffNewFile', s:yellow)
 hi! link diffAdded DiffAdd
 hi! link diffChanged DiffChange
 hi! link diffRemoved DiffDelete
+
+" Neovim text groups, which mini.diff also uses for its signs
+call s:HL('Added', s:green)
+call s:HL('Changed', s:yellow)
+call s:HL('Removed', s:red)
 
 " Vim:
 call s:HL('vimAugroup', s:green)
@@ -887,6 +914,27 @@ call s:HL('GitGutterAdd', s:green)
 call s:HL('GitGutterChange', s:yellow)
 call s:HL('GitGutterChangeDelete', s:yellow)
 call s:HL('GitGutterDelete', s:red)
+
+" mini.statusline:
+call s:HL('MiniStatuslineModeNormal', s:bright_white, s:gray4, s:bold)
+call s:HL('MiniStatuslineModeInsert', s:black, s:bright_white, s:bold)
+call s:HL('MiniStatuslineModeVisual', s:black, s:cyan, s:bold)
+call s:HL('MiniStatuslineModeReplace', s:black, s:bright_red, s:bold)
+call s:HL('MiniStatuslineModeCommand', s:black, s:yellow, s:bold)
+call s:HL('MiniStatuslineModeOther', s:black, s:green, s:bold)
+call s:HL('MiniStatuslineDevinfo', s:bright_white, s:gray3)
+call s:HL('MiniStatuslineFileinfo', s:bright_white, s:gray3)
+call s:HL('MiniStatuslineFilename', s:bright_white, s:gray1)
+
+" mini.pick:
+" NormalFloat keeps Neovim's own background by default, which is not in the palette.
+hi! link MiniPickNormal Normal
+call s:HL('MiniPickMatchCurrent', s:none, s:gray5, s:bold)
+
+" quick-scope:
+" Underlined, because functions have the same color as the primary group.
+call s:HL('QuickScopePrimary', s:yellow, s:none, s:underline)
+call s:HL('QuickScopeSecondary', s:orange, s:none, s:underline)
 
 " Ale:
 hi! link ALEError SrceryDiagUnderlineError

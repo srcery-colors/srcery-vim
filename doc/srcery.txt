@@ -19,6 +19,11 @@ designed to be easy on the eyes yet contrast well with the background for long
 sessions using an editor or terminal emulator.
 
 ==============================================================================
+REQUIREMENTS                                             *srcery-requirements*
+
+Vim 8.0 or Neovim 0.6.1, or newer.
+
+==============================================================================
 OPTIONS                                                       *srcery-options*
 
 Srcery includes a few configuration options to customize your experience. To
@@ -135,7 +140,9 @@ assigned.
   let g:srcery_dark_green = '#294229'
   let g:srcery_dark_red = '#4F2321'
   let g:srcery_dark_blue = '#1E5181'
+  let g:srcery_dark_yellow = '#433519'
   let g:srcery_dim_green = '#2E5C2E'
+  let g:srcery_dim_red = '#AF0000'
   let g:srcery_orange = '#FF5F00'
   let g:srcery_bright_orange = '#FF8700'
   let g:srcery_teal = '#008080'
@@ -145,6 +152,7 @@ assigned.
   let g:srcery_gray4 = '#3B3935'
   let g:srcery_gray5 = '#45433E'
   let g:srcery_gray6 = '#504D47'
+  let g:srcery_hard_black = '#0E0D0C'
 
 ==============================================================================
 STATUSLINE                                                 *srcery-statusline*
@@ -155,6 +163,7 @@ with some minor differences.
 - https://github.com/nvim-lualine/lualine.nvim
 - https://github.com/vim-airline/vim-airline 
 - https://github.com/itchyny/lightline.vim
+- https://github.com/nvim-mini/mini.nvim (mini.statusline)
 
 The only one requiring configuration is `lightline`:
 >vim
