@@ -15,6 +15,7 @@ function! s:CheckTheme() abort
   call assert_equal('srcery-light', g:colors_name)
   call assert_equal('#FCE8C3', toupper(synIDattr(hlID('Normal'), 'bg', 'gui')))
   call assert_equal(s:palette.bright_white.hex, toupper(synIDattr(hlID('Normal'), 'fg', 'gui')))
+  call assert_equal(string(s:palette.black.index), synIDattr(hlID('Normal'), 'bg', 'cterm'))
   " Check every direct palette mapping, preserving the reference relationships.
   for l:line in readfile(s:root . '/colors/srcery.vim')
     let l:m = matchlist(l:line, "^\s*call s:HL('\([^']\+\)',\s*s:\(\w\+\)")
@@ -52,13 +53,35 @@ colorscheme srcery-light
 
 " Shared options apply to the light theme, even when changed after a load.
 let g:srcery_inverse = 0
+let g:srcery_strikethrough = 0
 colorscheme srcery-light
 call assert_equal(s:palette.selection_tint.hex, toupper(synIDattr(hlID('Visual'), 'bg', 'gui')))
 call assert_equal('', synIDattr(hlID('Visual'), 'fg', 'gui'))
 let g:srcery_light_inverse = 1
 colorscheme srcery-light
 call assert_equal(s:palette.selection_block.hex, toupper(synIDattr(hlID('Visual'), 'bg', 'gui')))
-unlet g:srcery_inverse g:srcery_light_inverse
+if has('nvim-0.8')
+  call assert_equal('', synIDattr(hlID('@markup.strikethrough'), 'strikethrough', 'gui'))
+endif
+unlet g:srcery_inverse g:srcery_light_inverse g:srcery_strikethrough
+colorscheme srcery-light
+if has('nvim-0.8')
+  call assert_equal('1', synIDattr(hlID('@markup.strikethrough'), 'strikethrough', 'gui'))
+endif
+
+" Transparency is shared, but other dark backgrounds are not.
+let g:srcery_background = 'NONE'
+colorscheme srcery-light
+call assert_equal('', synIDattr(hlID('Normal'), 'bg', 'gui'))
+call assert_equal('', synIDattr(hlID('Normal'), 'bg', 'cterm'))
+let g:srcery_light_background = s:palette.black.hex
+colorscheme srcery-light
+call s:CheckTheme()
+unlet g:srcery_light_background
+let g:srcery_background = '#123456'
+colorscheme srcery-light
+call s:CheckTheme()
+unlet g:srcery_background
 
 let g:srcery_light_bold = 0
 let g:srcery_light_italic = 0

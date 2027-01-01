@@ -17,6 +17,9 @@ Color overrides follow the existing names with a light namespace, such as
 `g:srcery_light_red` and `g:srcery_light_background`. Options such as
 `g:srcery_inverse` apply to both themes; set `g:srcery_light_inverse`, or the
 matching name for another option, to override one for the light theme only.
+Transparency is shared as well: `g:srcery_background = 'NONE'` also clears the
+light background, while any other dark background color is ignored. To keep the
+light theme opaque, set `g:srcery_light_background = '#FCE8C3'`.
 Visual selection is a gold tint that keeps syntax colors when `g:srcery_inverse`
 is 0, and a brown block with parchment text otherwise. Change them with
 `g:srcery_light_selection_tint` and `g:srcery_light_selection_block`.
@@ -28,8 +31,8 @@ are overwritten by whichever scheme is active, as in the original theme.
 Some global rainbow plugin settings also remain shared and may retain user or
 previously installed defaults. This is not complete plugin state isolation.
 
-All 232 explicit highlight links are retained. Of 168 direct highlight calls,
-160 retain the same palette arguments; eight UI/error definitions change.
+All 231 explicit highlight links are retained. Of 185 direct highlight groups,
+175 retain the same palette arguments; ten UI/error definitions change.
 Error and ErrorMsg use exact canonical red `#EF2F27` with dark text (4.5861:1).
 PmenuSel uses exact canonical bright green `#98BC37` with dark text (8.6076:1),
 without inverse and with a dark underline as the selection-state cue.

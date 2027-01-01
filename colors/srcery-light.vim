@@ -110,12 +110,28 @@ if !exists('g:srcery_light_dark_green_cterm')
   let g:srcery_light_dark_green_cterm=254
 endif
 
+if !exists('g:srcery_light_dim_red')
+  let g:srcery_light_dim_red='#FFD6D6'
+endif
+
+if !exists('g:srcery_light_dim_red_cterm')
+  let g:srcery_light_dim_red_cterm=224
+endif
+
 if !exists('g:srcery_light_dark_blue')
   let g:srcery_light_dark_blue='#DEEBF7'
 endif
 
 if !exists('g:srcery_light_dark_blue_cterm')
   let g:srcery_light_dark_blue_cterm=255
+endif
+
+if !exists('g:srcery_light_dark_yellow')
+  let g:srcery_light_dark_yellow='#F4EEE1'
+endif
+
+if !exists('g:srcery_light_dark_yellow_cterm')
+  let g:srcery_light_dark_yellow_cterm=255
 endif
 
 if !exists('g:srcery_light_orange')
@@ -198,13 +214,10 @@ if !exists('g:srcery_light_gray6_cterm')
   let g:srcery_light_gray6_cterm=242
 endif
 
-if !exists('g:srcery_light_background')
-  let g:srcery_light_background=g:srcery_light_black
-endif
-
-if !exists('g:srcery_light_background_cterm')
-  let g:srcery_light_background_cterm=223
-endif
+let s:opt_background = get(g:, 'srcery_light_background',
+      \ get(g:, 'srcery_background', '') ==? 'NONE' ? 'NONE' : g:srcery_light_black)
+let s:opt_background_cterm = get(g:, 'srcery_light_background_cterm',
+      \ s:opt_background ==? 'NONE' ? 'NONE' : 223)
 
 " Options
 " ---------
@@ -266,7 +279,7 @@ endif
 
 " Special
 let s:none           = ['NONE', 'NONE']
-let s:background     = [g:srcery_light_background,    g:srcery_light_background_cterm]
+let s:background     = [s:opt_background,    s:opt_background_cterm]
 
 " 16 base colors
 let s:black          = [g:srcery_light_black,          223]
@@ -289,6 +302,7 @@ let s:dark_blue      = [g:srcery_light_dark_blue,      g:srcery_light_dark_blue_
 let s:dark_red       = [g:srcery_light_dark_red,       g:srcery_light_dark_red_cterm]
 let s:dark_green     = [g:srcery_light_dark_green,     g:srcery_light_dark_green_cterm]
 let s:dim_green      = [g:srcery_light_dim_green,      g:srcery_light_dim_green_cterm]
+let s:dim_red        = [g:srcery_light_dim_red,        g:srcery_light_dim_red_cterm]
 
 " Additional colors
 let s:orange         = [g:srcery_light_orange,        g:srcery_light_orange_cterm]
@@ -392,7 +406,7 @@ call s:HL('Cursor', s:black, s:yellow)
 call s:HL('CursorLine',   s:none, s:gray1)
 call s:HL('CursorLineNr', s:yellow, s:background)
 call s:HL('Directory', s:green, s:none, s:bold)
-call s:HL('ErrorMsg', s:bright_white, s:error_red)
+call s:HL('ErrorMsg', s:bright_white, s:error_red, s:bold)
 call s:HL('FoldColumn', s:bright_black, s:background)
 call s:HL('Folded', s:bright_black, s:background, s:italic)
 call s:HL('LineNr', s:bright_black)
@@ -440,10 +454,13 @@ hi! link vCursor Cursor
 hi! link VisualNOS Visual
 
 
+" Float borders should follow the colorscheme even when the optional
+" NormalFloat background is disabled.
+call s:HL('FloatBorder', s:bright_black, s:none)
+
 " Conditionals
 if s:opt_normal_float == 1
-  call s:HL('NormalFloat',  s:none, s:gray1)
-  call s:HL('FloatBorder',  s:bright_black, s:none)
+  call s:HL('NormalFloat', s:none, s:gray1)
 endif
 
 
@@ -570,7 +587,8 @@ call s:HL('SrceryDiagUnderlineHint',  s:bright_cyan,   s:none, s:undercurl)
 " -----------------------------------------------------------------------------
 
 " tree-sitter
-if has('nvim')
+" Neovim before 0.8 warns about '@' in group names.
+if has('nvim-0.8')
   hi! link @attribute Annotation
   hi! link @constant.builtin Constant
   hi! link @constructor Function
@@ -606,6 +624,7 @@ if has('nvim')
   hi! link @variable.member Member
   call s:HL('@function.macro', s:bright_yellow)
   call s:HL('@markup.italic', s:none, s:none, s:italic)
+  call s:HL('@markup.strikethrough', s:none, s:none, s:strikethrough)
   call s:HL('@markup.strong', s:none, s:none, s:bold)
   call s:HL('@markup.underline', s:none, s:none, s:underline)
 endif
@@ -623,6 +642,11 @@ call s:HL('diffNewFile', s:yellow)
 hi! link diffAdded DiffAdd
 hi! link diffChanged DiffChange
 hi! link diffRemoved DiffDelete
+
+" Neovim text groups, which mini.diff also uses for its signs
+call s:HL('Added', s:green)
+call s:HL('Changed', s:yellow)
+call s:HL('Removed', s:red)
 
 " Vim:
 call s:HL('vimAugroup', s:green)
@@ -908,6 +932,27 @@ call s:HL('GitGutterAdd', s:green)
 call s:HL('GitGutterChange', s:yellow)
 call s:HL('GitGutterChangeDelete', s:yellow)
 call s:HL('GitGutterDelete', s:red)
+
+" mini.statusline:
+call s:HL('MiniStatuslineModeNormal', s:bright_white, s:gray4, s:bold)
+call s:HL('MiniStatuslineModeInsert', s:black, s:bright_white, s:bold)
+call s:HL('MiniStatuslineModeVisual', s:black, s:cyan, s:bold)
+call s:HL('MiniStatuslineModeReplace', s:black, s:bright_red, s:bold)
+call s:HL('MiniStatuslineModeCommand', s:black, s:yellow, s:bold)
+call s:HL('MiniStatuslineModeOther', s:black, s:green, s:bold)
+call s:HL('MiniStatuslineDevinfo', s:bright_white, s:gray3)
+call s:HL('MiniStatuslineFileinfo', s:bright_white, s:gray3)
+call s:HL('MiniStatuslineFilename', s:bright_white, s:gray1)
+
+" mini.pick:
+" NormalFloat keeps Neovim's own background by default, which is not in the palette.
+hi! link MiniPickNormal Normal
+call s:HL('MiniPickMatchCurrent', s:none, s:selection_tint, s:bold)
+
+" quick-scope:
+" Underlined, because functions have the same color as the primary group.
+call s:HL('QuickScopePrimary', s:yellow, s:none, s:underline)
+call s:HL('QuickScopeSecondary', s:orange, s:none, s:underline)
 
 " Ale:
 hi! link ALEError SrceryDiagUnderlineError
