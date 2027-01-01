@@ -369,6 +369,20 @@ if !exists('g:srcery_light_selection_green_cterm')
   let g:srcery_light_selection_green_cterm=107
 endif
 let s:selection_green = [g:srcery_light_selection_green, g:srcery_light_selection_green_cterm]
+if !exists('g:srcery_light_selection_tint')
+  let g:srcery_light_selection_tint='#F3C768'
+endif
+if !exists('g:srcery_light_selection_tint_cterm')
+  let g:srcery_light_selection_tint_cterm=221
+endif
+let s:selection_tint = [g:srcery_light_selection_tint, g:srcery_light_selection_tint_cterm]
+if !exists('g:srcery_light_selection_block')
+  let g:srcery_light_selection_block='#7C6249'
+endif
+if !exists('g:srcery_light_selection_block_cterm')
+  let g:srcery_light_selection_block_cterm=241
+endif
+let s:selection_block = [g:srcery_light_selection_block, g:srcery_light_selection_block_cterm]
 
 " UI groups: {{{
 " -----------------------------------------------------------------------------
@@ -413,7 +427,11 @@ call s:HL('MatchParen', s:bright_magenta, s:none, s:bold)
 call s:HL('IncSearch', s:none, s:gray4, s:underline . s:bold)
 call s:HL('CurSearch', s:none, s:gray4, s:underline . s:bold)
 call s:HL('Search', s:none, s:none, s:underline)
-call s:HL('Visual', s:none, s:gray3, s:inverse)
+if s:opt_inverse == 0
+  call s:HL('Visual', s:none, s:selection_tint)
+else
+  call s:HL('Visual', s:black, s:selection_block)
+endif
 hi! link CursorColumn CursorLine
 hi! link iCursor Cursor
 hi! link lCursor Cursor

@@ -17,6 +17,9 @@ Color overrides follow the existing names with a light namespace, such as
 `g:srcery_light_red` and `g:srcery_light_background`. Options such as
 `g:srcery_inverse` apply to both themes; set `g:srcery_light_inverse`, or the
 matching name for another option, to override one for the light theme only.
+Visual selection is a gold tint that keeps syntax colors when `g:srcery_inverse`
+is 0, and a brown block with parchment text otherwise. Change them with
+`g:srcery_light_selection_tint` and `g:srcery_light_selection_block`.
 Set overrides before loading. Custom values need their own contrast check.
 
 The light color defaults are isolated from `g:srcery_*`, so ordinary dark/light

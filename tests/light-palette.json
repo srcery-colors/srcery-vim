@@ -576,5 +576,43 @@
     "var": "g:srcery_light_selection_green",
     "canonical_index": 10,
     "source_entry": "bright_green"
+  },
+  "selection_tint": {
+    "css": "--srcery-light-selection-tint",
+    "hex": "#F3C768",
+    "hsl": [
+      41.01,
+      "85.28%",
+      "68.04%"
+    ],
+    "index": 221,
+    "rgb": [
+      243,
+      199,
+      104
+    ],
+    "termcol": "yellow",
+    "var": "g:srcery_light_selection_tint",
+    "canonical_index": 3,
+    "source_entry": "yellow"
+  },
+  "selection_block": {
+    "css": "--srcery-light-selection-block",
+    "hex": "#7C6249",
+    "hsl": [
+      29.41,
+      "25.89%",
+      "38.63%"
+    ],
+    "index": 241,
+    "rgb": [
+      124,
+      98,
+      73
+    ],
+    "termcol": "brightblack",
+    "var": "g:srcery_light_selection_block",
+    "canonical_index": 8,
+    "source_entry": "bright_black"
   }
 }

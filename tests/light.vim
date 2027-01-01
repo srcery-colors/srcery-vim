@@ -53,10 +53,11 @@ colorscheme srcery-light
 " Shared options apply to the light theme, even when changed after a load.
 let g:srcery_inverse = 0
 colorscheme srcery-light
-call assert_equal('', synIDattr(hlID('Visual'), 'reverse', 'gui'))
+call assert_equal(s:palette.selection_tint.hex, toupper(synIDattr(hlID('Visual'), 'bg', 'gui')))
+call assert_equal('', synIDattr(hlID('Visual'), 'fg', 'gui'))
 let g:srcery_light_inverse = 1
 colorscheme srcery-light
-call assert_equal('1', synIDattr(hlID('Visual'), 'reverse', 'gui'))
+call assert_equal(s:palette.selection_block.hex, toupper(synIDattr(hlID('Visual'), 'bg', 'gui')))
 unlet g:srcery_inverse g:srcery_light_inverse
 
 let g:srcery_light_bold = 0
@@ -65,7 +66,7 @@ let g:srcery_light_inverse = 0
 colorscheme srcery-light
 call assert_equal('', synIDattr(hlID('Comment'), 'italic', 'gui'))
 call assert_equal('', synIDattr(hlID('Todo'), 'bold', 'gui'))
-call assert_equal('', synIDattr(hlID('Visual'), 'reverse', 'gui'))
+call assert_equal(s:palette.selection_tint.hex, toupper(synIDattr(hlID('Visual'), 'bg', 'gui')))
 let g:srcery_light_bold = 1
 let g:srcery_light_italic = 1
 let g:srcery_light_inverse = 1
@@ -80,7 +81,8 @@ call s:CheckTheme()
 set termguicolors
 colorscheme srcery-light
 call s:CheckTheme()
-call assert_equal('1', synIDattr(hlID('Visual'), 'reverse', 'gui'))
+call assert_equal(s:palette.selection_block.hex, toupper(synIDattr(hlID('Visual'), 'bg', 'gui')))
+call assert_equal('', synIDattr(hlID('Visual'), 'reverse', 'gui'))
 call assert_equal(s:palette.gray1.hex, toupper(synIDattr(hlID('NormalFloat'), 'bg', 'gui')))
 if has_key(s:palette, 'error_red')
   call assert_equal('#EF2F27', toupper(synIDattr(hlID('Error'), 'bg', 'gui')))
