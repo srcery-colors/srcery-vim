@@ -69,8 +69,6 @@ hashes and side-by-side dark/light specimens live in the companion canonical
 `srcery-palette` change under `light/`. See `tests/README.md` for self-contained
 headless verification.
 
-Revision 05 retains the parchment background, uses source-dependent foreground
-contrast goals to widen regular/bright spacing, and lightens secondary neutral
-and diff backgrounds. Hue and saturation stay derived from canonical RGB.
-The bright roles become deeper on light surfaces; they retain their syntax
-assignments. The complete rationale and comparisons are in the palette PR.
+Accent hue and saturation stay derived from canonical RGB; only lightness
+changes. The bright roles become deeper on light surfaces and retain their
+syntax assignments.
