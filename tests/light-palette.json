@@ -650,5 +650,62 @@
     "var": "g:srcery_light_selection_block",
     "canonical_index": 8,
     "source_entry": "bright_black"
+  },
+  "string_tint": {
+    "css": "--srcery-light-string-tint",
+    "hex": "#D1E3A3",
+    "hsl": [
+      76.88,
+      "53.33%",
+      "76.47%"
+    ],
+    "index": 187,
+    "rgb": [
+      209,
+      227,
+      163
+    ],
+    "termcol": "brightgreen",
+    "var": "g:srcery_light_string_tint",
+    "canonical_index": 10,
+    "source_entry": "bright_green"
+  },
+  "constant_tint": {
+    "css": "--srcery-light-constant-tint",
+    "hex": "#FBCEDD",
+    "hsl": [
+      340.0,
+      "84.91%",
+      "89.61%"
+    ],
+    "index": 224,
+    "rgb": [
+      251,
+      206,
+      221
+    ],
+    "termcol": "brightmagenta",
+    "var": "g:srcery_light_constant_tint",
+    "canonical_index": 13,
+    "source_entry": "bright_magenta"
+  },
+  "comment_tint": {
+    "css": "--srcery-light-comment-tint",
+    "hex": "#FBDD95",
+    "hsl": [
+      42.35,
+      "92.73%",
+      "78.43%"
+    ],
+    "index": 222,
+    "rgb": [
+      251,
+      221,
+      149
+    ],
+    "termcol": "brightyellow",
+    "var": "g:srcery_light_comment_tint",
+    "canonical_index": 11,
+    "source_entry": "bright_yellow"
   }
 }

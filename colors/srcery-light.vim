@@ -397,6 +397,27 @@ if !exists('g:srcery_light_selection_block_cterm')
   let g:srcery_light_selection_block_cterm=241
 endif
 let s:selection_block = [g:srcery_light_selection_block, g:srcery_light_selection_block_cterm]
+if !exists('g:srcery_light_string_tint')
+  let g:srcery_light_string_tint='#D1E3A3'
+endif
+if !exists('g:srcery_light_string_tint_cterm')
+  let g:srcery_light_string_tint_cterm=187
+endif
+let s:string_tint = [g:srcery_light_string_tint, g:srcery_light_string_tint_cterm]
+if !exists('g:srcery_light_constant_tint')
+  let g:srcery_light_constant_tint='#FBCEDD'
+endif
+if !exists('g:srcery_light_constant_tint_cterm')
+  let g:srcery_light_constant_tint_cterm=224
+endif
+let s:constant_tint = [g:srcery_light_constant_tint, g:srcery_light_constant_tint_cterm]
+if !exists('g:srcery_light_comment_tint')
+  let g:srcery_light_comment_tint='#FBDD95'
+endif
+if !exists('g:srcery_light_comment_tint_cterm')
+  let g:srcery_light_comment_tint_cterm=222
+endif
+let s:comment_tint = [g:srcery_light_comment_tint, g:srcery_light_comment_tint_cterm]
 
 " UI groups: {{{
 " -----------------------------------------------------------------------------
@@ -1039,6 +1060,44 @@ hi! link CmpItemKindFunction Function
 hi! link CmpItemKindKeyword Keyword
 hi! link CmpItemKindOperator Operator
 hi! link CmpItemKindVariable Variable
+
+" }}}
+
+" Syntax backgrounds: {{{
+" -----------------------------------------------------------------------------
+
+if get(g:, 'srcery_light_syntax_background', 0)
+  call s:HL('String', s:bright_white, s:string_tint)
+  call s:HL('Character', s:bright_white, s:string_tint)
+  call s:HL('SpecialChar', s:yellow, s:string_tint)
+  call s:HL('Constant', s:bright_white, s:constant_tint)
+  call s:HL('Number', s:bright_white, s:constant_tint)
+  call s:HL('Float', s:bright_white, s:constant_tint)
+  call s:HL('Boolean', s:bright_white, s:constant_tint)
+  call s:HL('Comment', s:bright_white, s:comment_tint, s:italic)
+  call s:HL('SpecialComment', s:bright_white, s:comment_tint, s:italic)
+  call s:HL('Todo', s:bright_orange, s:comment_tint, s:bold . s:italic)
+
+  " These use a syntax color but are not literals or comments.
+  call s:HL('SrceryPlainString', s:bright_green)
+  hi! link yamlPlainScalar SrceryPlainString
+  hi! link StartifyPath SrceryPlainString
+  call s:HL('SrceryPlainConstant', s:bright_magenta)
+  hi! link CmpItemKindConstant SrceryPlainConstant
+  call s:HL('SrceryPlainComment', s:bright_black, s:none, s:italic)
+  hi! link NERDTreeHelp SrceryPlainComment
+  hi! link StartifyBracket SrceryPlainComment
+  hi! link StartifySpecial SrceryPlainComment
+  if has('nvim')
+    " Unused code should fade, not stand out.
+    hi! link DiagnosticUnnecessary SrceryPlainComment
+    hi! link Dimmed SrceryPlainComment
+  endif
+  if has('nvim-0.8')
+    " Tree-sitter reports every plain YAML value as a string.
+    hi! link @string.yaml SrceryPlainString
+  endif
+endif
 
 " }}}
 

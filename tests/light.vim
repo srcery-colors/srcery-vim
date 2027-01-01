@@ -83,6 +83,40 @@ colorscheme srcery-light
 call s:CheckTheme()
 unlet g:srcery_background
 
+" Syntax backgrounds are opt-in, and only color code.
+function! s:Bg(group) abort
+  return toupper(synIDattr(synIDtrans(hlID(a:group)), 'bg', 'gui'))
+endfunction
+for s:name in ['String', 'Number', 'Comment', 'Todo', 'SpecialChar']
+  call assert_equal('', s:Bg(s:name), s:name . ' background by default')
+endfor
+let s:comment = synIDattr(hlID('Comment'), 'fg', 'gui')
+let g:srcery_light_syntax_background = 1
+colorscheme srcery-light
+call assert_equal(s:palette.string_tint.hex, s:Bg('String'))
+call assert_equal(s:palette.string_tint.hex, s:Bg('SpecialChar'))
+call assert_equal(s:palette.constant_tint.hex, s:Bg('Number'))
+call assert_equal(s:palette.comment_tint.hex, s:Bg('Comment'))
+call assert_equal(s:palette.comment_tint.hex, s:Bg('Todo'))
+call assert_equal(s:palette.bright_white.hex, toupper(synIDattr(hlID('String'), 'fg', 'gui')))
+call assert_equal(string(s:palette.string_tint.index), synIDattr(hlID('String'), 'bg', 'cterm'))
+call assert_equal('1', synIDattr(hlID('Comment'), 'italic', 'gui'))
+for s:name in ['yamlPlainScalar', 'StartifyPath', 'NERDTreeHelp', 'CmpItemKindConstant']
+      \ + (has('nvim') ? ['DiagnosticUnnecessary'] : []) + (has('nvim-0.8') ? ['@string.yaml'] : [])
+  call assert_equal('', s:Bg(s:name), s:name . ' is not tinted')
+  call assert_notequal('', synIDattr(synIDtrans(hlID(s:name)), 'fg', 'gui'), s:name . ' keeps its color')
+endfor
+if has('nvim')
+  call assert_equal(s:comment, synIDattr(synIDtrans(hlID('DiagnosticUnnecessary')), 'fg', 'gui'))
+endif
+colorscheme srcery
+call assert_equal('', s:Bg('String'))
+call assert_equal(hlID('String'), synIDtrans(hlID('yamlPlainScalar')))
+unlet g:srcery_light_syntax_background
+colorscheme srcery-light
+call s:CheckTheme()
+call assert_equal('', s:Bg('String'))
+
 let g:srcery_light_bold = 0
 let g:srcery_light_italic = 0
 let g:srcery_light_inverse = 0
