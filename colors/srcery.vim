@@ -77,12 +77,12 @@ let g:srcery_background_cterm = get(g:, 'srcery_background_cterm', g:srcery_back
 " ---------
 call extend(g:, {
       \ 'srcery_bold': 1,
+      \ 'srcery_inverse': 1,
       \ 'srcery_italic': 1,
+      \ 'srcery_normal_float': 0,
+      \ 'srcery_strikethrough': 1,
       \ 'srcery_undercurl': 1,
       \ 'srcery_underline': 1,
-      \ 'srcery_strikethrough': 1,
-      \ 'srcery_inverse': 1,
-      \ 'srcery_normal_float': 0,
       \ }, 'keep')
 
 " If colored text decoration isn't available, this will use inverted text
