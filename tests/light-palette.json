@@ -589,7 +589,7 @@
       47,
       39
     ],
-    "termcol": "red",
+    "termcol": null,
     "var": "g:srcery_light_error_red",
     "canonical_index": 1,
     "source_entry": "red"
@@ -608,7 +608,7 @@
       188,
       55
     ],
-    "termcol": "brightgreen",
+    "termcol": null,
     "var": "g:srcery_light_selection_green",
     "canonical_index": 10,
     "source_entry": "bright_green"
@@ -627,7 +627,7 @@
       199,
       104
     ],
-    "termcol": "yellow",
+    "termcol": null,
     "var": "g:srcery_light_selection_tint",
     "canonical_index": 3,
     "source_entry": "yellow"
@@ -646,7 +646,7 @@
       98,
       73
     ],
-    "termcol": "brightblack",
+    "termcol": null,
     "var": "g:srcery_light_selection_block",
     "canonical_index": 8,
     "source_entry": "bright_black"
@@ -665,7 +665,7 @@
       227,
       163
     ],
-    "termcol": "brightgreen",
+    "termcol": null,
     "var": "g:srcery_light_string_tint",
     "canonical_index": 10,
     "source_entry": "bright_green"
@@ -684,7 +684,7 @@
       206,
       221
     ],
-    "termcol": "brightmagenta",
+    "termcol": null,
     "var": "g:srcery_light_constant_tint",
     "canonical_index": 13,
     "source_entry": "bright_magenta"
@@ -703,7 +703,7 @@
       221,
       149
     ],
-    "termcol": "brightyellow",
+    "termcol": null,
     "var": "g:srcery_light_comment_tint",
     "canonical_index": 11,
     "source_entry": "bright_yellow"
