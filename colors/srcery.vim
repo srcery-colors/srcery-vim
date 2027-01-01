@@ -218,7 +218,7 @@ if !exists('g:srcery_background')
 endif
 
 if !exists('g:srcery_background_cterm')
-  let g:srcery_background_cterm=0
+  let g:srcery_background_cterm = g:srcery_background ==? 'NONE' ? 'NONE' : 0
 endif
 
 " Options
@@ -569,7 +569,8 @@ call s:HL('SrceryDiagUnderlineHint',  s:bright_cyan,   s:none, s:undercurl)
 " -----------------------------------------------------------------------------
 
 " tree-sitter
-if has('nvim')
+" Neovim before 0.8 warns about '@' in group names.
+if has('nvim-0.8')
   hi! link @attribute Annotation
   hi! link @constant.builtin Constant
   hi! link @constructor Function
@@ -605,6 +606,7 @@ if has('nvim')
   hi! link @variable.member Member
   call s:HL('@function.macro', s:bright_yellow)
   call s:HL('@markup.italic', s:none, s:none, s:italic)
+  call s:HL('@markup.strikethrough', s:none, s:none, s:strikethrough)
   call s:HL('@markup.strong', s:none, s:none, s:bold)
   call s:HL('@markup.underline', s:none, s:none, s:underline)
 endif

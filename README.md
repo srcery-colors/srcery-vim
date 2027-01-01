@@ -37,6 +37,8 @@ sessions using an editor or terminal emulator.
 | <img alt="Diagnostic" src="https://raw.githubusercontent.com/srcery-colors/srcery-assets/refs/heads/master/vim/4_diag.png"> | <img alt="Diff View" src="https://raw.githubusercontent.com/srcery-colors/srcery-assets/refs/heads/master/vim/5_diff.png"> | <img alt="Markdown Terminal" src="https://raw.githubusercontent.com/srcery-colors/srcery-assets/refs/heads/master/vim/6_md_term.png"> |
 ## Requirements
 
+Vim 8.0 or Neovim 0.6.1, or newer.
+
 Most modern terminal supports 24bit color, and srcery works best with that, but
 8bit color is also supported as a fallback.
 
