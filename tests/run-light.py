@@ -43,10 +43,14 @@ def validate(output):
         args = [executable, '-Nu', 'NONE', '-i', 'NONE', '-n']
         args += ['--headless'] if editor == 'nvim' else ['-es']
         args += ['-S', str(ROOT / 'tests/light.vim')]
+        errors = output / f'{editor}-highlights.json.errors'
+        errors.unlink(missing_ok=True)
         result = subprocess.run(args, env=env, text=True, capture_output=True, timeout=40)
         (output / f'{editor}.log').write_text(result.stdout + result.stderr)
         if result.returncode:
-            raise RuntimeError(f'{editor} validation failed: {output}')
+            # The default output directory is deleted on exit, so show the details here.
+            details = errors.read_text() if errors.exists() else result.stdout + result.stderr
+            raise RuntimeError(f'{editor} validation failed:\n{details}')
         print(f'{editor}: passed (GUI and cterm, switching, mappings, overrides, syntax)')
 
 

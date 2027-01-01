@@ -17,8 +17,9 @@ function! s:CheckTheme() abort
   call assert_equal(s:palette.bright_white.hex, toupper(synIDattr(hlID('Normal'), 'fg', 'gui')))
   call assert_equal(string(s:palette.black.index), synIDattr(hlID('Normal'), 'bg', 'cterm'))
   " Check every direct palette mapping, preserving the reference relationships.
+  let l:checked = 0
   for l:line in readfile(s:root . '/colors/srcery.vim')
-    let l:m = matchlist(l:line, "^\s*call s:HL('\([^']\+\)',\s*s:\(\w\+\)")
+    let l:m = matchlist(l:line, '^\s*call s:HL(''\([^'']\+\)'',\s*s:\(\w\+\)')
     if empty(l:m) || !has_key(s:palette, l:m[2]) || (l:m[1] =~# '^@' && !has('nvim'))
       continue
     endif
@@ -26,10 +27,12 @@ function! s:CheckTheme() abort
     let l:fg = synIDattr(l:id, 'fg', 'gui')
     let l:color = get(s:exceptions, l:m[1], l:m[2])
     if !empty(l:fg)
+      let l:checked += 1
       call assert_equal(s:palette[l:color].hex, toupper(l:fg), l:m[1] . ' palette mapping')
       call assert_equal(string(s:palette[l:color].index), synIDattr(l:id, 'fg', 'cterm'), l:m[1] . ' xterm mapping')
     endif
   endfor
+  call assert_true(l:checked > 0, 'no palette mappings were checked')
   call assert_equal(hlID('String'), synIDtrans(hlID('yamlPlainScalar')))
   call assert_equal(hlID('Function'), synIDtrans(hlID('luaFunc')))
   if has('nvim')
