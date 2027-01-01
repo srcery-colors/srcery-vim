@@ -561,10 +561,12 @@ call s:HL('SrceryDiagError', s:bright_red)
 call s:HL('SrceryDiagWarn',  s:bright_yellow)
 call s:HL('SrceryDiagInfo',  s:bright_green)
 call s:HL('SrceryDiagHint',  s:bright_cyan)
-call s:HL('SrceryDiagUnderlineError', s:bright_red,    s:none, s:undercurl)
-call s:HL('SrceryDiagUnderlineWarn',  s:bright_yellow, s:none, s:undercurl)
-call s:HL('SrceryDiagUnderlineInfo',  s:bright_green,  s:none, s:undercurl)
-call s:HL('SrceryDiagUnderlineHint',  s:bright_cyan,   s:none, s:undercurl)
+" Without undercurl, a plain underline keeps them visible.
+let s:diag_line = empty(s:undercurl) ? s:underline : s:undercurl
+call s:HL('SrceryDiagUnderlineError', s:none, s:none, s:diag_line, s:bright_red)
+call s:HL('SrceryDiagUnderlineWarn',  s:none, s:none, s:diag_line, s:bright_yellow)
+call s:HL('SrceryDiagUnderlineInfo',  s:none, s:none, s:diag_line, s:bright_green)
+call s:HL('SrceryDiagUnderlineHint',  s:none, s:none, s:diag_line, s:bright_cyan)
 
 " }}}
 " Languages: {{{
