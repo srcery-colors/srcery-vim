@@ -27,59 +27,59 @@ if !exists('g:srcery_light_black')
 endif
 
 if !exists('g:srcery_light_red')
-  let g:srcery_light_red='#B7140E'
+  let g:srcery_light_red='#AC130D'
 endif
 
 if !exists('g:srcery_light_green')
-  let g:srcery_light_green='#346533'
+  let g:srcery_light_green='#315F30'
 endif
 
 if !exists('g:srcery_light_yellow')
-  let g:srcery_light_yellow='#724F02'
+  let g:srcery_light_yellow='#6B4902'
 endif
 
 if !exists('g:srcery_light_blue')
-  let g:srcery_light_blue='#235F98'
+  let g:srcery_light_blue='#21598E'
 endif
 
 if !exists('g:srcery_light_magenta')
-  let g:srcery_light_magenta='#B21A51'
+  let g:srcery_light_magenta='#A7194C'
 endif
 
 if !exists('g:srcery_light_cyan')
-  let g:srcery_light_cyan='#066366'
+  let g:srcery_light_cyan='#055D60'
 endif
 
 if !exists('g:srcery_light_white')
-  let g:srcery_light_white='#675532'
+  let g:srcery_light_white='#614F2F'
 endif
 
 if !exists('g:srcery_light_bright_black')
-  let g:srcery_light_bright_black='#67594C'
+  let g:srcery_light_bright_black='#67523D'
 endif
 
 if !exists('g:srcery_light_bright_red')
-  let g:srcery_light_bright_red='#961406'
+  let g:srcery_light_bright_red='#8B1306'
 endif
 
 if !exists('g:srcery_light_bright_green')
-  let g:srcery_light_bright_green='#3F4E17'
+  let g:srcery_light_bright_green='#3A4715'
 endif
 
 if !exists('g:srcery_light_bright_yellow')
-  let g:srcery_light_bright_yellow='#5D3F01'
+  let g:srcery_light_bright_yellow='#563A01'
 endif
 
 if !exists('g:srcery_light_bright_blue')
-  let g:srcery_light_bright_blue='#164B7D'
+  let g:srcery_light_bright_blue='#154573'
 endif
 
 if !exists('g:srcery_light_bright_magenta')
-  let g:srcery_light_bright_magenta='#980030'
+  let g:srcery_light_bright_magenta='#8D002C'
 endif
 
 if !exists('g:srcery_light_bright_cyan')
-  let g:srcery_light_bright_cyan='#0A4F48'
+  let g:srcery_light_bright_cyan='#094842'
 endif
 
 if !exists('g:srcery_light_bright_white')
@@ -119,15 +119,15 @@ if !exists('g:srcery_light_dark_blue_cterm')
 endif
 
 if !exists('g:srcery_light_orange')
-  let g:srcery_light_orange='#9D3A00'
+  let g:srcery_light_orange='#933700'
 endif
 
 if !exists('g:srcery_light_orange_cterm')
-  let g:srcery_light_orange_cterm=124
+  let g:srcery_light_orange_cterm=88
 endif
 
 if !exists('g:srcery_light_bright_orange')
-  let g:srcery_light_bright_orange='#703C00'
+  let g:srcery_light_bright_orange='#683700'
 endif
 
 if !exists('g:srcery_light_bright_orange_cterm')
@@ -135,7 +135,7 @@ if !exists('g:srcery_light_bright_orange_cterm')
 endif
 
 if !exists('g:srcery_light_teal')
-  let g:srcery_light_teal='#005555'
+  let g:srcery_light_teal='#004F50'
 endif
 
 if !exists('g:srcery_light_teal_cterm')
@@ -151,7 +151,7 @@ if !exists('g:srcery_light_hard_black_cterm')
 endif
 
 if !exists('g:srcery_light_gray1')
-  let g:srcery_light_gray1='#E9E1D2'
+  let g:srcery_light_gray1='#F0E0C4'
 endif
 
 if !exists('g:srcery_light_gray1_cterm')
@@ -159,7 +159,7 @@ if !exists('g:srcery_light_gray1_cterm')
 endif
 
 if !exists('g:srcery_light_gray2')
-  let g:srcery_light_gray2='#E7E1CE'
+  let g:srcery_light_gray2='#EDDBBB'
 endif
 
 if !exists('g:srcery_light_gray2_cterm')
@@ -167,7 +167,7 @@ if !exists('g:srcery_light_gray2_cterm')
 endif
 
 if !exists('g:srcery_light_gray3')
-  let g:srcery_light_gray3='#E6DBCB'
+  let g:srcery_light_gray3='#EAD5AF'
 endif
 
 if !exists('g:srcery_light_gray3_cterm')
@@ -175,27 +175,27 @@ if !exists('g:srcery_light_gray3_cterm')
 endif
 
 if !exists('g:srcery_light_gray4')
-  let g:srcery_light_gray4='#E4DBC8'
+  let g:srcery_light_gray4='#E7D0A5'
 endif
 
 if !exists('g:srcery_light_gray4_cterm')
-  let g:srcery_light_gray4_cterm=188
+  let g:srcery_light_gray4_cterm=253
 endif
 
 if !exists('g:srcery_light_gray5')
-  let g:srcery_light_gray5='#E3DAC5'
+  let g:srcery_light_gray5='#E5CA9A'
 endif
 
 if !exists('g:srcery_light_gray5_cterm')
-  let g:srcery_light_gray5_cterm=188
+  let g:srcery_light_gray5_cterm=253
 endif
 
 if !exists('g:srcery_light_gray6')
-  let g:srcery_light_gray6='#807B72'
+  let g:srcery_light_gray6='#897057'
 endif
 
 if !exists('g:srcery_light_gray6_cterm')
-  let g:srcery_light_gray6_cterm=243
+  let g:srcery_light_gray6_cterm=242
 endif
 
 if !exists('g:srcery_light_background')
@@ -277,12 +277,12 @@ let s:blue           = [g:srcery_light_blue,           24]
 let s:magenta        = [g:srcery_light_magenta,        125]
 let s:cyan           = [g:srcery_light_cyan,           23]
 let s:white          = [g:srcery_light_white,          239]
-let s:bright_black   = [g:srcery_light_bright_black,   240]
+let s:bright_black   = [g:srcery_light_bright_black,   239]
 let s:bright_red     = [g:srcery_light_bright_red,     88]
-let s:bright_green   = [g:srcery_light_bright_green,   237]
+let s:bright_green   = [g:srcery_light_bright_green,   236]
 let s:bright_yellow  = [g:srcery_light_bright_yellow,  58]
-let s:bright_blue    = [g:srcery_light_bright_blue,    24]
-let s:bright_magenta = [g:srcery_light_bright_magenta, 89]
+let s:bright_blue    = [g:srcery_light_bright_blue,    23]
+let s:bright_magenta = [g:srcery_light_bright_magenta, 88]
 let s:bright_cyan    = [g:srcery_light_bright_cyan,    23]
 let s:bright_white   = [g:srcery_light_bright_white,   233]
 let s:dark_blue      = [g:srcery_light_dark_blue,      g:srcery_light_dark_blue_cterm]
