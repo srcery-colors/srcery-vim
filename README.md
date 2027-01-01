@@ -75,7 +75,7 @@ The same works for Neovim, but you have to clone it into a path where Neovim can
 find it.
 
 ```bash
-git clone https://github.com/srcery-colors/srcery-vim $XDG_CONFIG_HOME/nvim/pack/themes/opt
+git clone https://github.com/srcery-colors/srcery-vim ~/.config/nvim/pack/themes/opt/srcery-vim
 ```
 
 </details>
