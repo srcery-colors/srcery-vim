@@ -72,6 +72,16 @@ if has('nvim-0.8')
   call assert_equal('1', synIDattr(hlID('@markup.strikethrough'), 'strikethrough', 'gui'))
 endif
 
+" Diagnostics color the underline, not the code, and stay visible without undercurl.
+call assert_equal('', synIDattr(hlID('SrceryDiagUnderlineError'), 'fg', 'gui'))
+call assert_equal(s:palette.bright_red.hex, toupper(synIDattr(hlID('SrceryDiagUnderlineError'), 'sp', 'gui')))
+call assert_equal(hlID('StatusLine'), synIDtrans(hlID('StatusLineTerm')))
+let g:srcery_undercurl = 0
+colorscheme srcery-light
+call assert_equal('1', synIDattr(hlID('SrceryDiagUnderlineError'), 'underline', 'gui'))
+unlet g:srcery_undercurl
+colorscheme srcery-light
+
 " Transparency is shared, but other dark backgrounds are not.
 let g:srcery_background = 'NONE'
 colorscheme srcery-light

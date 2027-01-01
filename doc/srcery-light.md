@@ -35,7 +35,7 @@ are overwritten by whichever scheme is active, as in the original theme.
 Some global rainbow plugin settings also remain shared and may retain user or
 previously installed defaults. This is not complete plugin state isolation.
 
-By default, all 233 explicit highlight links are retained. Of 184 direct
+By default, all 226 explicit highlight links are retained. Of 184 direct
 highlight definitions, 174 retain the same palette arguments; ten UI/error definitions change.
 Error and ErrorMsg use exact canonical red `#EF2F27` with dark text (4.5861:1).
 PmenuSel uses exact canonical bright green `#98BC37` with dark text (8.6076:1),
