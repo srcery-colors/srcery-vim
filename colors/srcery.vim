@@ -7,11 +7,9 @@ scriptencoding utf-8
 
 set background=dark
 
-if v:version > 580
-  hi clear
-  if exists('syntax_on')
-    syntax reset
-  endif
+hi clear
+if exists('syntax_on')
+  syntax reset
 endif
 
 let g:colors_name='srcery'
@@ -21,231 +19,71 @@ let g:colors_name='srcery'
 
 " Colors
 " ---------
-if !exists('g:srcery_black')
-  let g:srcery_black='#121110'
-endif
+call extend(g:, {
+      \ 'srcery_black': '#121110',
+      \ 'srcery_red': '#EF2F27',
+      \ 'srcery_green': '#519F50',
+      \ 'srcery_yellow': '#FBB829',
+      \ 'srcery_blue': '#2C78BF',
+      \ 'srcery_magenta': '#E02C6D',
+      \ 'srcery_cyan': '#0AAEB3',
+      \ 'srcery_white': '#C5B088',
+      \ 'srcery_bright_black': '#917E6B',
+      \ 'srcery_bright_red': '#F75341',
+      \ 'srcery_bright_green': '#98BC37',
+      \ 'srcery_bright_yellow': '#FED06E',
+      \ 'srcery_bright_blue': '#68A8E4',
+      \ 'srcery_bright_magenta': '#FF5C8F',
+      \ 'srcery_bright_cyan': '#2BE4D0',
+      \ 'srcery_bright_white': '#FCE8C3',
+      \ 'srcery_dark_red': '#4F2321',
+      \ 'srcery_dark_red_cterm': 88,
+      \ 'srcery_dark_green': '#294229',
+      \ 'srcery_dim_green': '#2E5C2E',
+      \ 'srcery_dim_green_cterm': 28,
+      \ 'srcery_dark_green_cterm': 22,
+      \ 'srcery_dim_red': '#AF0000',
+      \ 'srcery_dim_red_cterm': 124,
+      \ 'srcery_dark_blue': '#1E5181',
+      \ 'srcery_dark_blue_cterm': 24,
+      \ 'srcery_dark_yellow': '#433519',
+      \ 'srcery_dark_yellow_cterm': 94,
+      \ 'srcery_orange': '#FF5F00',
+      \ 'srcery_orange_cterm': 202,
+      \ 'srcery_bright_orange': '#FF8700',
+      \ 'srcery_bright_orange_cterm': 208,
+      \ 'srcery_teal': '#008080',
+      \ 'srcery_teal_cterm': 30,
+      \ 'srcery_hard_black': '#0E0D0C',
+      \ 'srcery_hard_black_cterm': 232,
+      \ 'srcery_gray1': '#1c1b19',
+      \ 'srcery_gray1_cterm': 235,
+      \ 'srcery_gray2': '#262522',
+      \ 'srcery_gray2_cterm': 236,
+      \ 'srcery_gray3': '#312f2c',
+      \ 'srcery_gray3_cterm': 237,
+      \ 'srcery_gray4': '#3b3935',
+      \ 'srcery_gray4_cterm': 238,
+      \ 'srcery_gray5': '#45433e',
+      \ 'srcery_gray5_cterm': 239,
+      \ 'srcery_gray6': '#504d47',
+      \ 'srcery_gray6_cterm': 240,
+      \ }, 'keep')
 
-if !exists('g:srcery_red')
-  let g:srcery_red='#EF2F27'
-endif
-
-if !exists('g:srcery_green')
-  let g:srcery_green='#519F50'
-endif
-
-if !exists('g:srcery_yellow')
-  let g:srcery_yellow='#FBB829'
-endif
-
-if !exists('g:srcery_blue')
-  let g:srcery_blue='#2C78BF'
-endif
-
-if !exists('g:srcery_magenta')
-  let g:srcery_magenta='#E02C6D'
-endif
-
-if !exists('g:srcery_cyan')
-  let g:srcery_cyan='#0AAEB3'
-endif
-
-if !exists('g:srcery_white')
-  let g:srcery_white='#C5B088'
-endif
-
-if !exists('g:srcery_bright_black')
-  let g:srcery_bright_black='#917E6B'
-endif
-
-if !exists('g:srcery_bright_red')
-  let g:srcery_bright_red='#F75341'
-endif
-
-if !exists('g:srcery_bright_green')
-  let g:srcery_bright_green='#98BC37'
-endif
-
-if !exists('g:srcery_bright_yellow')
-  let g:srcery_bright_yellow='#FED06E'
-endif
-
-if !exists('g:srcery_bright_blue')
-  let g:srcery_bright_blue='#68A8E4'
-endif
-
-if !exists('g:srcery_bright_magenta')
-  let g:srcery_bright_magenta='#FF5C8F'
-endif
-
-if !exists('g:srcery_bright_cyan')
-  let g:srcery_bright_cyan='#2BE4D0'
-endif
-
-if !exists('g:srcery_bright_white')
-  let g:srcery_bright_white='#FCE8C3'
-endif
-
-if !exists('g:srcery_dark_red')
-  let g:srcery_dark_red='#4F2321'
-endif
-
-if !exists('g:srcery_dark_red_cterm')
-  let g:srcery_dark_red_cterm=88
-endif
-
-if !exists('g:srcery_dark_green')
-  let g:srcery_dark_green='#294229'
-endif
-
-if !exists('g:srcery_dim_green')
-  let g:srcery_dim_green='#2E5C2E'
-endif
-
-if !exists('g:srcery_dim_green_cterm')
-  let g:srcery_dim_green_cterm=28
-endif
-
-if !exists('g:srcery_dark_green_cterm')
-  let g:srcery_dark_green_cterm=22
-endif
-
-if !exists('g:srcery_dim_red')
-  let g:srcery_dim_red='#AF0000'
-endif
-
-if !exists('g:srcery_dim_red_cterm')
-  let g:srcery_dim_red_cterm=124
-endif
-
-if !exists('g:srcery_dark_blue')
-  let g:srcery_dark_blue='#1E5181'
-endif
-
-if !exists('g:srcery_dark_blue_cterm')
-  let g:srcery_dark_blue_cterm=24
-endif
-
-if !exists('g:srcery_dark_yellow')
-  let g:srcery_dark_yellow='#433519'
-endif
-
-if !exists('g:srcery_dark_yellow_cterm')
-  let g:srcery_dark_yellow_cterm=94
-endif
-
-if !exists('g:srcery_orange')
-  let g:srcery_orange='#FF5F00'
-endif
-
-if !exists('g:srcery_orange_cterm')
-  let g:srcery_orange_cterm=202
-endif
-
-if !exists('g:srcery_bright_orange')
-  let g:srcery_bright_orange='#FF8700'
-endif
-
-if !exists('g:srcery_bright_orange_cterm')
-  let g:srcery_bright_orange_cterm=208
-endif
-
-if !exists('g:srcery_teal')
-  let g:srcery_teal='#008080'
-endif
-
-if !exists('g:srcery_teal_cterm')
-  let g:srcery_teal_cterm=30
-endif
-
-if !exists('g:srcery_hard_black')
-  let g:srcery_hard_black='#0E0D0C'
-endif
-
-if !exists('g:srcery_hard_black_cterm')
-  let g:srcery_hard_black_cterm=232
-endif
-
-if !exists('g:srcery_gray1')
-  let g:srcery_gray1='#1c1b19'
-endif
-
-if !exists('g:srcery_gray1_cterm')
-  let g:srcery_gray1_cterm=235
-endif
-
-if !exists('g:srcery_gray2')
-  let g:srcery_gray2='#262522'
-endif
-
-if !exists('g:srcery_gray2_cterm')
-  let g:srcery_gray2_cterm=236
-endif
-
-if !exists('g:srcery_gray3')
-  let g:srcery_gray3='#312f2c'
-endif
-
-if !exists('g:srcery_gray3_cterm')
-  let g:srcery_gray3_cterm=237
-endif
-
-if !exists('g:srcery_gray4')
-  let g:srcery_gray4='#3b3935'
-endif
-
-if !exists('g:srcery_gray4_cterm')
-  let g:srcery_gray4_cterm=238
-endif
-
-if !exists('g:srcery_gray5')
-  let g:srcery_gray5='#45433e'
-endif
-
-if !exists('g:srcery_gray5_cterm')
-  let g:srcery_gray5_cterm=239
-endif
-
-if !exists('g:srcery_gray6')
-  let g:srcery_gray6='#504d47'
-endif
-
-if !exists('g:srcery_gray6_cterm')
-  let g:srcery_gray6_cterm=240
-endif
-
-if !exists('g:srcery_background')
-  let g:srcery_background=g:srcery_black
-endif
-
-if !exists('g:srcery_background_cterm')
-  let g:srcery_background_cterm = g:srcery_background ==? 'NONE' ? 'NONE' : 0
-endif
+let g:srcery_background = get(g:, 'srcery_background', g:srcery_black)
+let g:srcery_background_cterm = get(g:, 'srcery_background_cterm', g:srcery_background ==? 'NONE' ? 'NONE' : 0)
 
 " Options
 " ---------
-if !exists('g:srcery_bold')
-  let g:srcery_bold=1
-endif
-
-if !exists('g:srcery_italic')
-  let g:srcery_italic=1
-endif
-
-if !exists('g:srcery_undercurl')
-  let g:srcery_undercurl=1
-endif
-
-if !exists('g:srcery_underline')
-  let g:srcery_underline=1
-endif
-
-if !exists('g:srcery_strikethrough')
-  let g:srcery_strikethrough=1
-endif
-
-if !exists('g:srcery_inverse')
-  let g:srcery_inverse=1
-endif
+call extend(g:, {
+      \ 'srcery_bold': 1,
+      \ 'srcery_inverse': 1,
+      \ 'srcery_italic': 1,
+      \ 'srcery_normal_float': 0,
+      \ 'srcery_strikethrough': 1,
+      \ 'srcery_undercurl': 1,
+      \ 'srcery_underline': 1,
+      \ }, 'keep')
 
 " If colored text decoration isn't available, this will use inverted text
 if !exists('g:srcery_guisp_fallback')
@@ -253,41 +91,14 @@ if !exists('g:srcery_guisp_fallback')
   let g:srcery_guisp_fallback='NONE'
 endif
 
-if !exists('g:srcery_normal_float')
-  let g:srcery_normal_float=0
-endif
-
 " Emphasis:
 " ---------
-let s:bold = 'bold,'
-if g:srcery_bold == 0
-  let s:bold = ''
-endif
-
-let s:italic = 'italic,'
-if g:srcery_italic == 0
-  let s:italic = ''
-endif
-
-let s:underline = 'underline,'
-if g:srcery_underline == 0
-  let s:underline = ''
-endif
-
-let s:undercurl = 'undercurl,'
-if g:srcery_undercurl == 0
-  let s:undercurl = ''
-endif
-
-let s:inverse = 'inverse,'
-if g:srcery_inverse == 0
-  let s:inverse = ''
-endif
-
-let s:strikethrough = 'strikethrough,'
-if g:srcery_strikethrough == 0
-  let s:strikethrough = ''
-endif
+let s:bold = g:srcery_bold ? 'bold,' : ''
+let s:inverse = g:srcery_inverse ? 'inverse,' : ''
+let s:italic = g:srcery_italic ? 'italic,' : ''
+let s:strikethrough = g:srcery_strikethrough ? 'strikethrough,' : ''
+let s:undercurl = g:srcery_undercurl ? 'undercurl,' : ''
+let s:underline = g:srcery_underline ? 'underline,' : ''
 
 " }}}
 " Palette: {{{
@@ -314,7 +125,6 @@ let s:bright_blue    = [g:srcery_bright_blue,    12]
 let s:bright_magenta = [g:srcery_bright_magenta, 13]
 let s:bright_cyan    = [g:srcery_bright_cyan,    14]
 let s:bright_white   = [g:srcery_bright_white,   15]
-let s:dark_blue      = [g:srcery_dark_blue,      g:srcery_dark_blue_cterm]
 let s:dark_red       = [g:srcery_dark_red,       g:srcery_dark_red_cterm]
 let s:dark_green     = [g:srcery_dark_green,     g:srcery_dark_green_cterm]
 let s:dim_green      = [g:srcery_dim_green,      g:srcery_dim_green_cterm]
@@ -323,8 +133,6 @@ let s:dim_red        = [g:srcery_dim_red,        g:srcery_dim_red_cterm]
 " Additional colors
 let s:orange         = [g:srcery_orange,        g:srcery_orange_cterm]
 let s:bright_orange  = [g:srcery_bright_orange, g:srcery_bright_orange_cterm]
-let s:teal           = [g:srcery_teal,          g:srcery_teal_cterm]
-let s:hard_black     = [g:srcery_hard_black,    g:srcery_hard_black_cterm]
 let s:gray1          = [g:srcery_gray1,         g:srcery_gray1_cterm]
 let s:gray2          = [g:srcery_gray2,         g:srcery_gray2_cterm]
 let s:gray3          = [g:srcery_gray3,         g:srcery_gray3_cterm]
@@ -338,49 +146,28 @@ let s:gray6          = [g:srcery_gray6,         g:srcery_gray6_cterm]
 
 " original source: https://github.com/morhetz/gruvbox/blob/master/colors/gruvbox.vim#L374
 function! s:HL(group, fg, ...)
-  " Arguments: group, guifg, guibg, gui, guisp
-
-  " foreground
+  " Arguments: group, fg, bg, emphasis, special
   let l:fg = a:fg
+  let l:bg = get(a:, 1, s:none)
+  let l:em = get(a:, 2, '')
+  let l:sp = ''
 
-  " background
-  if a:0 >= 1
-    let l:bg = a:1
-  else
-    let l:bg = s:none
-  endif
-
-  " emphasis
-  if a:0 >= 2 && strlen(a:2)
-    let l:emstr = a:2
-  else
-    let l:emstr = 'NONE,'
-  endif
-
-  " special fallback
   if a:0 >= 3
+    let l:sp = ' guisp=' . a:3[0]
     if g:srcery_guisp_fallback !=# 'NONE'
-      let fg = a:3
+      let l:fg = a:3
     endif
-
     " bg fallback mode should invert highlighting
     if g:srcery_guisp_fallback ==# 'bg'
-      let emstr .= 'inverse,'
+      let l:em .= 'inverse,'
     endif
   endif
 
-  let l:histring = [ 'hi', a:group,
-        \ 'guifg=' . l:fg[0], 'ctermfg=' . l:fg[1],
-        \ 'guibg=' . l:bg[0], 'ctermbg=' . l:bg[1],
-        \ 'gui=' . l:emstr[:-2], 'cterm=' . l:emstr[:-2]
-        \ ]
-
-  " special
-  if a:0 >= 3
-    call add(l:histring, 'guisp=' . a:3[0])
-  endif
-
-  execute join(l:histring, ' ')
+  let l:em = empty(l:em) ? 'NONE' : l:em[:-2]
+  execute 'hi' a:group
+        \ 'guifg=' . l:fg[0] 'ctermfg=' . l:fg[1]
+        \ 'guibg=' . l:bg[0] 'ctermbg=' . l:bg[1]
+        \ 'gui=' . l:em 'cterm=' . l:em . l:sp
 endfunction
 
 "}}}
@@ -448,46 +235,18 @@ if g:srcery_normal_float == 1
 endif
 
 
-" Vim 8 terminal
-if has('terminal')
-  let g:terminal_ansi_colors = repeat([0], 16)
-  let g:terminal_ansi_colors[0] = s:black[0]
-  let g:terminal_ansi_colors[1] = s:red[0]
-  let g:terminal_ansi_colors[2] = s:green[0]
-  let g:terminal_ansi_colors[3] = s:yellow[0]
-  let g:terminal_ansi_colors[4] = s:blue[0]
-  let g:terminal_ansi_colors[5] = s:magenta[0]
-  let g:terminal_ansi_colors[6] = s:cyan[0]
-  let g:terminal_ansi_colors[7] = s:white[0]
-  let g:terminal_ansi_colors[8] = s:bright_black[0]
-  let g:terminal_ansi_colors[9] = s:bright_red[0]
-  let g:terminal_ansi_colors[10] = s:bright_green[0]
-  let g:terminal_ansi_colors[11] = s:bright_yellow[0]
-  let g:terminal_ansi_colors[12] = s:bright_blue[0]
-  let g:terminal_ansi_colors[13] = s:bright_magenta[0]
-  let g:terminal_ansi_colors[14] = s:bright_cyan[0]
-  let g:terminal_ansi_colors[15] = s:bright_white[0]
-endif
+" Terminal colors
+let s:ansi = [
+      \ s:black, s:red, s:green, s:yellow, s:blue, s:magenta, s:cyan, s:white,
+      \ s:bright_black, s:bright_red, s:bright_green, s:bright_yellow,
+      \ s:bright_blue, s:bright_magenta, s:bright_cyan, s:bright_white,
+      \ ]
+call map(s:ansi, 'v:val[0]')
 
 if has('nvim')
-
-  " Neovim terminal
-  let g:terminal_color_0 = s:black[0]
-  let g:terminal_color_1 = s:red[0]
-  let g:terminal_color_2 = s:green[0]
-  let g:terminal_color_3 = s:yellow[0]
-  let g:terminal_color_4 = s:blue[0]
-  let g:terminal_color_5 = s:magenta[0]
-  let g:terminal_color_6 = s:cyan[0]
-  let g:terminal_color_7 = s:white[0]
-  let g:terminal_color_8 = s:bright_black[0]
-  let g:terminal_color_9 = s:bright_red[0]
-  let g:terminal_color_10 = s:bright_green[0]
-  let g:terminal_color_11 = s:bright_yellow[0]
-  let g:terminal_color_12 = s:bright_blue[0]
-  let g:terminal_color_13 = s:bright_magenta[0]
-  let g:terminal_color_14 = s:bright_cyan[0]
-  let g:terminal_color_15 = s:bright_white[0]
+  for s:i in range(16)
+    let g:['terminal_color_' . s:i] = s:ansi[s:i]
+  endfor
 
   " Neovim Diagnostic
   hi! link DiagnosticError SrceryDiagError
@@ -504,6 +263,8 @@ if has('nvim')
   call s:HL('healthSuccess', s:green)
   call s:HL('healthWarning', s:orange)
   call s:HL('TermCursorNC', s:gray1, s:none)
+else
+  let g:terminal_ansi_colors = s:ansi
 endif
 
 " }}}
@@ -690,7 +451,6 @@ hi! link htmlTagName htmlTag
 
 " Java:
 call s:HL('javaDocTags', s:green)
-hi! link javaCommentTitle Comment
 hi! link javaCommentTitle vimCommentTitle
 hi! link javaParen Delimiter
 
@@ -834,30 +594,6 @@ hi! link yamlPlainScalar String
 " -----------------------------------------------------------------------------
 
 if has('nvim')
-  " Neovim LSP:
-  " for backward compatibility with neovim v0.5.x
-  if has('nvim-0.5')
-    hi! link LspDiagnosticsDefaultError DiagnosticError
-    hi! link LspDiagnosticsDefaultHint DiagnosticHint
-    hi! link LspDiagnosticsDefaultInformation DiagnosticInfo
-    hi! link LspDiagnosticsDefaultWarning DiagnosticWarn
-    hi! link LspDiagnosticsUnderlineError DiagnosticUnderlineError
-    hi! link LspDiagnosticsUnderlineHint DiagnosticUnderlineHint
-    hi! link LspDiagnosticsUnderlineInformation DiagnosticUnderlineInfo
-    hi! link LspDiagnosticsUnderlineWarning DiagnosticUnderlineWarn
-  endif
-
-  " snacks.nvim:
-  " hi! link SnacksNormal Normal
-  " hi! link SnacksNormalNC Normal
-  " hi! link SnacksPicker Normal
-  " hi! link SnacksPickerDir Comment
-  " hi! link SnacksPickerGitStatusIgnored Comment
-  " hi! link SnacksPickerGitStatusUntracked Comment
-  " hi! link SnacksPickerPathHidden Comment
-  " hi! link SnacksPickerPathIgnored Comment
-  " hi! link SnacksPickerTotals Comment
-
   " trouble.nvim:
   hi! link TroubleNormal Normal
   hi! link TroubleNormalNC Normal
