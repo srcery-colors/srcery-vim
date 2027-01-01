@@ -67,5 +67,14 @@ for _, group in ipairs({ 'QuickScopePrimary', 'QuickScopeSecondary' }) do
   check(get(group).underline, group .. ' is not underlined')
 end
 
+-- Options take effect.
+check(get('@markup.strikethrough').strikethrough, 'strikethrough is off by default')
+vim.g.srcery_strikethrough = 0
+vim.g.srcery_background = 'NONE'
+vim.g.srcery_background_cterm = nil
+vim.cmd.colorscheme('srcery')
+check(not get('@markup.strikethrough').strikethrough, 'srcery_strikethrough = 0 has no effect')
+check(not get('Normal').bg and not get('Normal').ctermbg, 'background NONE is not transparent')
+
 print(failed == 0 and 'ok' or failed .. ' failed')
 os.exit(failed == 0 and 0 or 1)
